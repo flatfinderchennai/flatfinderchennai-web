@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% if GA_MEASUREMENT_ID %}
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ GA_MEASUREMENT_ID }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ GA_MEASUREMENT_ID }}');
+    </script>
+    <!-- End Google Analytics -->
+    {% endif %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit Complaint — Flat Finder Chennai</title>
+    <link rel="stylesheet" href="/static/css/theme.css" />
+</head>
+<body class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="navbar__brand">Flat Finder Chennai</a>
+        <div class="navbar__links">
+            <!-- Guest links -->
+            <div class="navbar__guest">
+                <a href="/">Listings</a>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            </div>
+            <!-- Profile (shown when logged in) -->
+            <div class="navbar__profile" id="navProfile" aria-expanded="false" aria-haspopup="true">
+                <span class="nav-avatar"   id="navAvatar"></span>
+                <span class="nav-username" id="navUsername"></span>
+                <div class="nav-dropdown" id="navDropdown" role="menu">
+                    <div class="nav-dropdown__section-label">Account Details</div>
+                    <div class="nav-dropdown__name"   id="ddName"></div>
+                    <div class="nav-dropdown__detail" id="ddEmail"></div>
+                    <div class="nav-dropdown__detail" id="ddContact"></div>
+                    <div class="nav-dropdown__detail" id="ddMember"></div>
+                    <div class="nav-dropdown__divider"></div>
+                    <a href="/saved" class="nav-dropdown__link" role="menuitem">⭐ My Saved Flats</a>
+                    <div class="nav-dropdown__divider"></div>
+                    <button class="nav-dropdown__logout" id="ddLogoutBtn" role="menuitem">Sign Out</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="auth-page">
+        <div class="auth-card" id="complaintCard">
+            <h1>Submit Complaint</h1>
+
+            <!-- Form (hidden after successful submission) -->
+            <form class="form" id="complaintForm" novalidate>
+
+                <!-- Sender -->
+                <div class="form-group">
+                    <label for="sender">Sender</label>
+                    <input
+                        type="text"
+                        id="sender"
+                        name="sender"
+                        placeholder="Your name"
+                        autocomplete="name"
+                    />
+                    <span class="field-error" id="senderError" aria-live="polite"></span>
+                </div>
+
+                <!-- Recipient -->
+                <div class="form-group">
+                    <label for="recipient">Recipient</label>
+                    <input
+                        type="text"
+                        id="recipient"
+                        name="recipient"
+                        placeholder="Recipient's name"
+                    />
+                    <span class="field-error" id="recipientError" aria-live="polite"></span>
+                </div>
+
+                <!-- Complain (Subject) -->
+                <div class="form-group">
+                    <label for="complain">Subject</label>
+                    <input
+                        type="text"
+                        id="complain"
+                        name="complain"
+                        placeholder="Brief subject of your complaint"
+                    />
+                    <span class="field-error" id="complainError" aria-live="polite"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Describe your complaint in detail"
+                        rows="5"
+                    ></textarea>
+                    <span class="field-error" id="descriptionError" aria-live="polite"></span>
+                </div>
+
+                <button type="submit" class="btn btn--primary">Submit Complaint</button>
+            </form>
+
+            <!-- Success message (hidden until submission succeeds) -->
+            <div id="successMessage" class="success-message hidden" role="status">
+                <p>Your complaint has been submitted successfully.</p>
+                <p><a href="/">← Back to listings</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Any queries? Reach us at <a href="mailto:flatfinderchennai@gmail.com">flatfinderchennai@gmail.com</a></p>
+    </footer>
+
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/navbar.js"></script>
+    <script>
+        const form = document.getElementById('complaintForm');
+        const senderInput = document.getElementById('sender');
+        const recipientInput = document.getElementById('recipient');
+        const complainInput = document.getElementById('complain');
+        const descriptionInput = document.getElementById('description');
+        const senderError = document.getElementById('senderError');
+        const recipientError = document.getElementById('recipientError');
+        const complainError = document.getElementById('complainError');
+        const descriptionError = document.getElementById('descriptionError');
+        const complaintCard = document.getElementById('complaintCard');
+        const successMessage = document.getElementById('successMessage');
+
+        /**
+         * On page load: ensure user is authenticated.
+         */
+        (async function init() {
+            try {
+                await requireLogin();
+            } catch (err) {
+                // requireLogin() redirects to login.html on 401; catch other errors
+                showError('Unable to verify login status. Please try again.', complaintCard);
+            }
+        })();
+
+        /**
+         * Clear all inline field errors and remove is-invalid styling.
+         */
+        function clearErrors() {
+            senderError.textContent = '';
+            recipientError.textContent = '';
+            complainError.textContent = '';
+            descriptionError.textContent = '';
+            senderInput.classList.remove('is-invalid');
+            recipientInput.classList.remove('is-invalid');
+            complainInput.classList.remove('is-invalid');
+            descriptionInput.classList.remove('is-invalid');
+
+            // Remove any previous API error messages
+            complaintCard.querySelectorAll('.error-message').forEach(el => el.remove());
+        }
+
+        /**
+         * Display inline field errors returned by validate().
+         * @param {Object.<string, string>} errors
+         */
+        function displayFieldErrors(errors) {
+            if (errors.sender) {
+                senderError.textContent = errors.sender;
+                senderInput.classList.add('is-invalid');
+            }
+            if (errors.recipient) {
+                recipientError.textContent = errors.recipient;
+                recipientInput.classList.add('is-invalid');
+            }
+            if (errors.complain) {
+                complainError.textContent = errors.complain;
+                complainInput.classList.add('is-invalid');
+            }
+            if (errors.description) {
+                descriptionError.textContent = errors.description;
+                descriptionInput.classList.add('is-invalid');
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearErrors();
+
+            const sender = senderInput.value;
+            const recipient = recipientInput.value;
+            const complain = complainInput.value;
+            const description = descriptionInput.value;
+
+            // Client-side validation — all fields are required
+            const { valid, errors } = validate([
+                { name: 'sender',      value: sender,      rules: { required: true } },
+                { name: 'recipient',   value: recipient,   rules: { required: true } },
+                { name: 'complain',    value: complain,    rules: { required: true } },
+                { name: 'description', value: description, rules: { required: true } },
+            ]);
+
+            if (!valid) {
+                displayFieldErrors(errors);
+                return;
+            }
+
+            // Submit to API
+            try {
+                await apiFetch('/complaints', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        sender:      sender.trim(),
+                        recipient:   recipient.trim(),
+                        complain:    complain.trim(),
+                        description: description.trim(),
+                    }),
+                });
+
+                // On success (201): hide form and show success message
+                form.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+            } catch (err) {
+                showError(err.message, complaintCard);
+            }
+        });
+    </script>
+</body>
+</html>

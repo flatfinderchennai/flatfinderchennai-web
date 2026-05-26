@@ -1,0 +1,1307 @@
+/* ============================================================
+   theme.css — Global Design System for Flat Finder Chennai
+   ============================================================ */
+
+/* ── Google Fonts ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ── Design Tokens ────────────────────────────────────────── */
+:root {
+    --gold:          #c9a84c;
+    --gold-light:    #e0bc6e;
+    --dark:          #0e0e0e;
+    --dark-2:        #161616;
+    --dark-3:        #1f1f1f;
+    --dark-4:        #2a2a2a;
+    --cream:         #f0e9d6;
+    --muted:         rgba(240, 233, 214, 0.45);
+    --border:        rgba(201, 168, 76, 0.2);
+    --border-strong: rgba(201, 168, 76, 0.45);
+    --radius:        10px;
+    --font-display:  'Bebas Neue', sans-serif;
+    --font-body:     'DM Sans', sans-serif;
+    --transition:    all 0.3s ease;
+    --red:           #c0392b;
+}
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--dark);
+    color: var(--cream);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover { color: var(--gold-light); }
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul, ol { list-style: none; }
+
+/* ── Utility ──────────────────────────────────────────────── */
+.hidden { display: none !important; }
+.text-gold { color: var(--gold); }
+.text-muted { color: var(--muted); }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 60px;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar__brand {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.navbar__brand:hover { color: var(--gold-light); }
+
+.navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.navbar__links a {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.navbar__links a:hover {
+    color: var(--cream);
+    border-bottom-color: var(--gold);
+}
+
+.navbar__links a.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+}
+
+/* ── Cards ────────────────────────────────────────────────── */
+.card {
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.4rem;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn--primary {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.btn--primary:hover:not(:disabled) {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+    color: var(--dark);
+    text-decoration: none;
+}
+
+.btn--outline {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.btn--outline:hover:not(:disabled) {
+    background: var(--gold);
+    color: var(--dark);
+    text-decoration: none;
+}
+
+.btn--secondary {
+    background: var(--dark-4);
+    color: var(--cream);
+    border: 1px solid var(--border);
+}
+
+.btn--secondary:hover:not(:disabled) {
+    background: var(--dark-3);
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.btn--danger {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.btn--danger:hover:not(:disabled) {
+    background: rgba(239, 68, 68, 0.3);
+}
+
+.btn:disabled,
+.btn[disabled] {
+    background: var(--dark-4);
+    color: rgba(240, 233, 214, 0.25);
+    cursor: not-allowed;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* ── Forms ────────────────────────────────────────────────── */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.form-group label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.25s, background 0.25s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(240, 233, 214, 0.2);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(201, 168, 76, 0.05);
+}
+
+.form-group input.is-invalid,
+.form-group select.is-invalid,
+.form-group textarea.is-invalid {
+    border-color: #ef4444;
+}
+
+.form-group select option {
+    background: var(--dark-3);
+    color: var(--cream);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.field-error {
+    display: block;
+    font-size: 0.75rem;
+    color: #f87171;
+    min-height: 1rem;
+}
+
+/* ── Error / Success Messages ─────────────────────────────── */
+.error-message {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 6px;
+    padding: 0.65rem 1rem;
+    font-size: 0.875rem;
+    color: #fca5a5;
+    margin-bottom: 0.75rem;
+}
+
+.success-message {
+    background: rgba(201, 168, 76, 0.1);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+    margin-bottom: 0.75rem;
+}
+
+/* ── Status Badges ────────────────────────────────────────── */
+.badge {
+    display: inline-block;
+    padding: 0.2em 0.7em;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.badge--green {
+    background: rgba(201, 168, 76, 0.15);
+    color: var(--gold);
+    border: 1px solid var(--border-strong);
+}
+
+.badge--amber {
+    background: rgba(251, 146, 60, 0.15);
+    color: #fb923c;
+    border: 1px solid rgba(251, 146, 60, 0.4);
+}
+
+.badge--red {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* ── Tables ───────────────────────────────────────────────── */
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: var(--radius);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+thead th {
+    background: var(--dark-4);
+    color: var(--gold);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+tbody td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    color: var(--cream);
+    vertical-align: middle;
+}
+
+tbody tr {
+    background: var(--dark-3);
+    transition: background 0.2s;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--dark-4);
+}
+
+tbody tr:hover {
+    background: rgba(201, 168, 76, 0.06);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ── No-results ───────────────────────────────────────────── */
+.no-results {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    grid-column: 1 / -1;
+}
+
+/* ── Page Layout ──────────────────────────────────────────── */
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--dark);
+}
+
+main {
+    flex: 1;
+    padding: 2rem 1.5rem;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .navbar { padding: 0 1rem; }
+    main { padding: 1.5rem 1rem; }
+}
+
+@media (max-width: 480px) {
+    .navbar__links { gap: 1rem; }
+    .navbar__links a { font-size: 0.8rem; }
+}
+
+/* ============================================================
+   Filter Panel — Listings Page
+   ============================================================ */
+
+.filter-panel {
+    background: var(--dark-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.filter-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.1rem;
+}
+
+.filter-panel__title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin: 0;
+}
+
+.filter-panel__clear {
+    padding: 0.3rem 0.85rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-panel__clear:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+/* Grid of filter rows */
+.filter-panel__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.1rem 1.5rem;
+}
+
+/* Individual filter block */
+.filter-block__label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+}
+
+/* Search input */
+.filter-search {
+    width: 100%;
+    padding: 0.55rem 0.85rem;
+    background: var(--dark-4);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.filter-search::placeholder { color: var(--muted); }
+.filter-search:focus { border-color: var(--gold); }
+
+/* Price range */
+.price-range-display {
+    font-size: 0.82rem;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+    font-family: var(--font-body);
+}
+
+.price-range-display span {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.range-track {
+    position: relative;
+    height: 28px;
+    display: flex;
+    align-items: center;
+}
+
+.range-track input[type="range"] {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+    outline: none;
+}
+
+.range-track input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--dark);
+    cursor: pointer;
+    pointer-events: all;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.range-track input[type="range"]::-webkit-slider-thumb:hover {
+    background: var(--gold-light);
+    transform: scale(1.2);
+}
+
+.range-track input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--dark);
+    cursor: pointer;
+    pointer-events: all;
+}
+
+.range-fill {
+    position: absolute;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+.range-bg {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: var(--dark-4);
+    border-radius: 2px;
+}
+
+/* Gender pills */
+.gender-pills {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.gender-pill {
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--dark-4);
+    color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.08);
+    cursor: pointer;
+    transition: var(--transition);
+    user-select: none;
+}
+
+.gender-pill:hover { border-color: var(--gold); color: var(--gold); }
+.gender-pill.active { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+
+/* Facilities checkboxes */
+.facilities-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+}
+
+.facility-check {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: var(--muted);
+    transition: color 0.2s;
+    user-select: none;
+}
+
+.facility-check:hover { color: var(--cream); }
+
+.facility-check input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    accent-color: var(--gold);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Distance dropdown */
+.filter-select {
+    width: 100%;
+    padding: 0.55rem 0.85rem;
+    background: var(--dark-4);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2rem;
+}
+
+.filter-select:focus { border-color: var(--gold); }
+.filter-select option { background: var(--dark-3); color: var(--cream); }
+
+/* Known-distance toggle */
+.known-distance-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+}
+
+.known-distance-toggle input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    accent-color: var(--gold);
+    cursor: pointer;
+}
+
+/* Distance badge on card */
+.flat-card__distance {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.1rem;
+}
+
+.flat-card__distance .dist-na {
+    display: inline-block;
+    padding: 0.1em 0.5em;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+}
+
+/* Active filter count badge */
+.filter-active-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 0.65rem;
+    font-weight: 800;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .filter-panel__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   Filter Panel — Collapsible Toggle
+   ============================================================ */
+
+/* The ⚙ Filters toggle button */
+.btn-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 1rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    color: var(--gold);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+    user-select: none;
+}
+
+.btn-filter-toggle:hover {
+    background: rgba(201, 168, 76, 0.1);
+}
+
+/* Glow state — shown when any filter is active and panel is closed */
+.btn-filter-toggle.has-active-filters {
+    box-shadow: 0 0 0 2px var(--gold), 0 0 12px rgba(201, 168, 76, 0.35);
+}
+
+/* Count badge inside the toggle button */
+.btn-filter-toggle .toggle-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 0.65rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* Collapsible wrapper — wraps the entire .filter-panel div */
+.filter-panel-collapse {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity    0.28s ease;
+    /* margin is handled on .filter-panel itself */
+}
+
+.filter-panel-collapse.is-open {
+    max-height: 1200px;   /* large enough for any content */
+    opacity: 1;
+}
+
+/* ============================================================
+   Navbar — Profile Icon & Dropdown
+   ============================================================ */
+
+/* Guest links wrapper (Login / Register) */
+.navbar__guest {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+/* Profile section — hidden until navbar.js confirms login */
+.navbar__profile {
+    display: none;
+    align-items: center;
+    gap: 0.65rem;
+    position: relative;
+    cursor: pointer;
+}
+
+/* Avatar circle */
+.nav-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    letter-spacing: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    user-select: none;
+    transition: box-shadow 0.2s;
+}
+
+.navbar__profile:hover .nav-avatar {
+    box-shadow: 0 0 0 2px var(--gold-light);
+}
+
+/* Username label next to avatar */
+.nav-username {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--cream);
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    user-select: none;
+}
+
+/* Dropdown card */
+.nav-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    min-width: 260px;
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    z-index: 200;
+    /* Hidden state */
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.nav-dropdown.is-open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+/* Section label inside dropdown */
+.nav-dropdown__section-label {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    padding: 0.85rem 1rem 0.4rem;
+    text-transform: uppercase;
+}
+
+/* Account detail rows */
+.nav-dropdown__name {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--gold);
+    padding: 0 1rem 0.2rem;
+    word-break: break-word;
+}
+
+.nav-dropdown__detail {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 0.1rem 1rem;
+    word-break: break-all;
+}
+
+/* Divider */
+.nav-dropdown__divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0.6rem 0;
+}
+
+/* Nav link inside dropdown */
+.nav-dropdown__link {
+    display: block;
+    padding: 0.6rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--cream);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+}
+
+.nav-dropdown__link:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--gold);
+}
+
+/* Logout button inside dropdown */
+.nav-dropdown__logout {
+    display: block;
+    width: 100%;
+    padding: 0.65rem 1rem;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--red);
+    cursor: pointer;
+    border-radius: 0 0 var(--radius) var(--radius);
+    transition: background 0.15s;
+}
+
+.nav-dropdown__logout:hover {
+    background: rgba(192, 57, 43, 0.12);
+}
+
+
+/* ============================================================
+   Wishlist — Bookmark Icon, Toast, Saved Page
+   ============================================================ */
+
+/* ── Bookmark button on flat cards ───────────────────────── */
+.bookmark-btn {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    z-index: 4;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(14, 14, 14, 0.65);
+    backdrop-filter: blur(4px);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s, transform 0.2s;
+    user-select: none;
+}
+
+.bookmark-btn:hover {
+    background: rgba(14, 14, 14, 0.85);
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.bookmark-btn.saved {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+.bookmark-btn.pop {
+    animation: bookmark-pop 0.25s ease;
+}
+
+@keyframes bookmark-pop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.35); }
+    100% { transform: scale(1); }
+}
+
+/* ── Bookmark button on detail page (status badge row) ───── */
+.detail-bookmark-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 4px 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.detail-bookmark-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.detail-bookmark-btn.saved {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(201, 168, 76, 0.08);
+}
+
+/* Row that holds status badge + bookmark button */
+.detail-badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+/* ── Guest tooltip on bookmark click ─────────────────────── */
+.bookmark-tooltip {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.55rem 1.1rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--cream);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+}
+
+.bookmark-tooltip.visible {
+    opacity: 1;
+}
+
+/* ── Toast notification ───────────────────────────────────── */
+.save-toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+    padding: 0.65rem 1.4rem;
+    border-radius: 6px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    white-space: nowrap;
+}
+
+.save-toast.visible {
+    opacity: 1;
+}
+
+/* ── Saved Flats page ─────────────────────────────────────── */
+.saved-header {
+    margin-bottom: 1.5rem;
+}
+
+.saved-header h1 {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+}
+
+.saved-count {
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+/* Empty state */
+.saved-empty {
+    text-align: center;
+    padding: 5rem 1rem;
+}
+
+.saved-empty__icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.4;
+}
+
+.saved-empty__text {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+}
+
+/* Card fade-out on unsave */
+.flat-card.removing {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ============================================================
+   WhatsApp Button — Flat Detail Page
+   ============================================================ */
+
+.btn-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.75rem 1.4rem;
+    margin-bottom: 1.25rem;
+    background: #25D366;
+    color: #0e0e0e;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.2s ease;
+    user-select: none;
+}
+
+.btn-whatsapp:hover {
+    background: #1ebe5d;
+    color: #0e0e0e;
+    text-decoration: none;
+}
+
+/* ============================================================
+   Flag Button — Review Cards
+   ============================================================ */
+
+.flag-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.flag-btn:hover:not(:disabled) {
+    color: #fb923c;
+    border-color: #fb923c;
+}
+
+.flag-btn.flagged,
+.flag-btn:disabled {
+    color: var(--muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ============================================================
+   Admin Dashboard — Interest Filter Dropdown
+   ============================================================ */
+
+.admin-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.admin-filter-label {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    white-space: nowrap;
+}
+
+.admin-filter-select {
+    padding: 0.4rem 0.85rem;
+    background: var(--dark-4);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    min-width: 180px;
+}
+
+.admin-filter-select:focus { border-color: var(--gold-light); }
+.admin-filter-select option { background: var(--dark-3); color: var(--cream); }
+
+/* ============================================================
+   Admin Dashboard — Delete Flat Modal
+   ============================================================ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.modal-overlay.is-open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-card {
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem 2rem 1.5rem;
+    max-width: 420px;
+    width: 100%;
+    transform: scale(0.95);
+    transition: transform 0.2s ease;
+}
+
+.modal-overlay.is-open .modal-card {
+    transform: scale(1);
+}
+
+.modal-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+}
+
+.modal-body {
+    font-size: 0.9rem;
+    color: var(--cream);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+}
+
+.modal-btn-delete {
+    padding: 0.55rem 1.25rem;
+    background: var(--red);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.modal-btn-delete:hover { background: #a93226; }
+
+/* Fade-out for deleted table rows */
+tr.row-removing {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* ── Site footer ──────────────────────────────────────────── */
+.site-footer {
+    width: 100%;
+    background: var(--dark-2);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.site-footer a {
+    color: var(--gold);
+}

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% if GA_MEASUREMENT_ID %}
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ GA_MEASUREMENT_ID }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ GA_MEASUREMENT_ID }}');
+    </script>
+    <!-- End Google Analytics -->
+    {% endif %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flat Listings — Flat Finder Chennai</title>
+    <link rel="stylesheet" href="/static/css/theme.css" />
+    <style>
+        /* ── Page Header ──────────────────────────────────────── */
+        .listings-header {
+            margin-bottom: 1.25rem;
+        }
+
+        .listings-header__top {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .listings-header h1 {
+            font-size: 3rem;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .listings-header .gold-rule {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        /* ── Flat Card Grid ───────────────────────────────────── */
+        .flat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* ── Flat Card ────────────────────────────────────────── */
+        .flat-card {
+            background: var(--dark-3);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--gold);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .flat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(201, 168, 76, 0.15);
+        }
+
+        /* Image area */
+        .flat-card__img-wrap {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: var(--dark-4);
+        }
+
+        .flat-card__img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .flat-card:hover .flat-card__img-wrap img {
+            transform: scale(1.05);
+        }
+
+        /* Gradient placeholder when no image */
+        .flat-card__img-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--dark-4) 0%, #2d2a1e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: rgba(201, 168, 76, 0.3);
+        }
+
+        /* Status badge overlaid on image */
+        .flat-card__status-badge {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            padding: 0.25em 0.7em;
+            border-radius: 999px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            backdrop-filter: blur(4px);
+        }
+
+        .flat-card__status-badge.available {
+            background: rgba(201, 168, 76, 0.85);
+            color: #0e0e0e;
+        }
+
+        .flat-card__status-badge.fast-filling {
+            background: rgba(251, 146, 60, 0.85);
+            color: #0e0e0e;
+        }
+
+        .flat-card__status-badge.occupied {
+            background: rgba(239, 68, 68, 0.75);
+            color: #fff;
+        }
+
+        /* Card body */
+        .flat-card__body {
+            padding: 1.1rem 1.25rem 0.75rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .flat-card__title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            letter-spacing: 0.04em;
+            color: #fff;
+            margin-bottom: 0.1rem;
+        }
+
+        .flat-card__location {
+            font-size: 0.82rem;
+            color: rgba(201, 168, 76, 0.7);
+        }
+
+        .flat-card__price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-top: 0.25rem;
+        }
+
+        .flat-card__rooms {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* Card footer — View Details button */
+        .flat-card__footer {
+            padding: 0.75rem 1.25rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .flat-card__footer .btn--outline {
+            font-size: 0.8rem;
+            flex: 1;
+        }
+
+        /* WhatsApp button on listing cards */
+        .btn-whatsapp-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.4rem 0.85rem;
+            background: #25d366;
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border-radius: 6px;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.2s, transform 0.15s;
+            flex-shrink: 0;
+        }
+
+        .btn-whatsapp-card:hover {
+            background: #1ebe5d;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+        /* ── Responsive ───────────────────────────────────────── */
+        @media (max-width: 640px) {
+            .flat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .listings-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="navbar__brand">Flat Finder Chennai</a>
+        <div class="navbar__links">
+            <!-- Guest links -->
+            <div class="navbar__guest">
+                <a href="/" class="active">Listings</a>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            </div>
+            <!-- Profile (shown when logged in) -->
+            <div class="navbar__profile" id="navProfile" aria-expanded="false" aria-haspopup="true">
+                <span class="nav-avatar"   id="navAvatar"></span>
+                <span class="nav-username" id="navUsername"></span>
+                <div class="nav-dropdown" id="navDropdown" role="menu">
+                    <div class="nav-dropdown__section-label">Account Details</div>
+                    <div class="nav-dropdown__name"   id="ddName"></div>
+                    <div class="nav-dropdown__detail" id="ddEmail"></div>
+                    <div class="nav-dropdown__detail" id="ddContact"></div>
+                    <div class="nav-dropdown__detail" id="ddMember"></div>
+                    <div class="nav-dropdown__divider"></div>
+                    <a href="/saved" class="nav-dropdown__link" role="menuitem">⭐ My Saved Flats</a>
+                    <div class="nav-dropdown__divider"></div>
+                    <button class="nav-dropdown__logout" id="ddLogoutBtn" role="menuitem">Sign Out</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+
+        <!-- Page Header -->
+        <div class="listings-header">
+            <div class="listings-header__top">
+                <div>
+                    <h1>Available Flats &amp; PGs</h1>
+                    <div class="gold-rule"></div>
+                </div>
+                <button class="btn-filter-toggle" id="filterToggleBtn" type="button"
+                        aria-expanded="false" aria-controls="filterPanelCollapse">
+                    ⚙ Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- API error banner -->
+        <div id="errorContainer"></div>
+
+        <!-- ── Collapsible wrapper ── -->
+        <div class="filter-panel-collapse" id="filterPanelCollapse">
+
+        <!-- ── Advanced Filter Panel ── -->
+        <div class="filter-panel" id="filterPanel">
+            <div class="filter-panel__header">
+                <h2 class="filter-panel__title">
+                    FILTERS
+                    <span class="filter-active-count" id="activeFilterCount" style="display:none"></span>
+                </h2>
+                <button class="filter-panel__clear" id="clearFiltersBtn" type="button">
+                    Clear All
+                </button>
+            </div>
+
+            <div class="filter-panel__grid">
+
+                <!-- 1. Search -->
+                <div class="filter-block" id="filterBlockSearch">
+                    <span class="filter-block__label">Search by Name</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="filter-search"
+                        placeholder="e.g. Sunrise PG…"
+                        autocomplete="off"
+                    />
+                </div>
+
+                <!-- 2. Price Range -->
+                <div class="filter-block" id="filterBlockPrice">
+                    <span class="filter-block__label">Price Range</span>
+                    <div class="price-range-display">
+                        <span id="priceRangeLabel">₹0 – ₹25,000 / month</span>
+                    </div>
+                    <div class="range-track">
+                        <div class="range-bg"></div>
+                        <div class="range-fill" id="rangeFill"></div>
+                        <input type="range" id="priceMin" min="0" max="25000" step="500" value="0" />
+                        <input type="range" id="priceMax" min="0" max="25000" step="500" value="25000" />
+                    </div>
+                </div>
+
+                <!-- 3. Gender -->
+                <div class="filter-block" id="filterBlockGender">
+                    <span class="filter-block__label">Gender</span>
+                    <div class="gender-pills">
+                        <button class="gender-pill" data-gender="Boys"   type="button">Boys</button>
+                        <button class="gender-pill" data-gender="Girls"  type="button">Girls</button>
+                        <button class="gender-pill" data-gender="Unisex" type="button">Unisex</button>
+                    </div>
+                </div>
+
+                <!-- 4. Facilities -->
+                <div class="filter-block" id="filterBlockFacilities">
+                    <span class="filter-block__label">Facilities</span>
+                    <div class="facilities-checks">
+                        <label class="facility-check"><input type="checkbox" value="WiFi" /> WiFi</label>
+                        <label class="facility-check"><input type="checkbox" value="AC" /> AC</label>
+                        <label class="facility-check"><input type="checkbox" value="Mess" /> Mess</label>
+                        <label class="facility-check"><input type="checkbox" value="Laundry" /> Laundry</label>
+                        <label class="facility-check"><input type="checkbox" value="Attached Bathroom" /> Attached Bathroom</label>
+                        <label class="facility-check"><input type="checkbox" value="24/7 Security" /> 24/7 Security</label>
+                    </div>
+                </div>
+
+                <!-- 5. Distance from SRM -->
+                <div class="filter-block" id="filterBlockDistance">
+                    <span class="filter-block__label">Distance from SRM Gate</span>
+                    <select id="distanceFilter" class="filter-select">
+                        <option value="">Any distance</option>
+                        <option value="0.5">&lt; 0.5 km</option>
+                        <option value="1">&lt; 1 km</option>
+                        <option value="2">&lt; 2 km</option>
+                        <option value="5">&lt; 5 km</option>
+                    </select>
+                    <label class="known-distance-toggle">
+                        <input type="checkbox" id="knownDistanceOnly" />
+                        Only show listings with known distance
+                    </label>
+                </div>
+
+            </div>
+        </div>
+
+        </div><!-- end .filter-panel-collapse -->
+
+        <!-- Flat Card Grid -->
+        <div class="flat-grid" id="flatGrid" aria-live="polite" aria-label="Flat listings">
+            <!-- Cards injected by listings.js -->
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Any queries? Reach us at <a href="mailto:flatfinderchennai@gmail.com">flatfinderchennai@gmail.com</a></p>
+    </footer>
+
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/navbar.js"></script>
+    <script src="/static/js/listings.js"></script>
+</body>
+</html>

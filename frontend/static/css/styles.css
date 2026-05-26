@@ -1,0 +1,814 @@
+/* ============================================================
+   Flat Finder Chennai — styles.css
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. Base Reset & Typography
+   ------------------------------------------------------------ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #1a1a2e;
+    background-color: #f5f6fa;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+    color: #1a1a2e;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+
+p {
+    margin-bottom: 0.75rem;
+}
+
+a {
+    color: #4361ee;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+/* ------------------------------------------------------------
+   2. Layout — Page Wrapper
+   ------------------------------------------------------------ */
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+main {
+    flex: 1;
+    padding: 2rem 1.25rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ------------------------------------------------------------
+   3. Navbar
+   ------------------------------------------------------------ */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1a1a2e;
+    color: #ffffff;
+    padding: 0 1.25rem;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.navbar__brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+}
+
+.navbar__brand:hover {
+    text-decoration: none;
+    color: #a8b4ff;
+}
+
+.navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.navbar__links a {
+    color: #d0d4f7;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.navbar__links a:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.navbar__links a.active {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   4. Flat Card Grid (index.html)
+   ------------------------------------------------------------ */
+.flat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+}
+
+.flat-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.flat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+}
+
+.flat-card__image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background-color: #e0e4f0;
+}
+
+.flat-card__image--placeholder {
+    width: 100%;
+    height: 180px;
+    background-color: #e0e4f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8892b0;
+    font-size: 0.875rem;
+}
+
+.flat-card__body {
+    padding: 1rem 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.flat-card__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 0.25rem;
+}
+
+.flat-card__location {
+    font-size: 0.875rem;
+    color: #5a6a8a;
+}
+
+.flat-card__price {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #4361ee;
+}
+
+.flat-card__rooms {
+    font-size: 0.875rem;
+    color: #5a6a8a;
+}
+
+.flat-card__footer {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid #eef0f8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ------------------------------------------------------------
+   5. Status Badges
+   ------------------------------------------------------------ */
+.badge {
+    display: inline-block;
+    padding: 0.2em 0.65em;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Available — green */
+.badge--green {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+/* Fast Filling — amber/orange */
+.badge--amber {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+/* Occupied — red */
+.badge--red {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+/* ------------------------------------------------------------
+   6. Buttons
+   ------------------------------------------------------------ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1.25rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+.btn--primary {
+    background-color: #4361ee;
+    color: #ffffff;
+}
+
+.btn--primary:hover:not(:disabled) {
+    background-color: #3451d1;
+    text-decoration: none;
+}
+
+.btn--secondary {
+    background-color: #e0e4f0;
+    color: #1a1a2e;
+}
+
+.btn--secondary:hover:not(:disabled) {
+    background-color: #c8cfe8;
+    text-decoration: none;
+}
+
+.btn--danger {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+.btn--danger:hover:not(:disabled) {
+    background-color: #dc2626;
+    text-decoration: none;
+}
+
+/* Disabled button — used for "I'm Interested" on Occupied flats */
+.btn:disabled,
+.btn[disabled],
+button:disabled,
+button[disabled] {
+    background-color: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.btn--occupied {
+    background-color: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* ------------------------------------------------------------
+   7. Forms
+   ------------------------------------------------------------ */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #1a1a2e;
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #4361ee;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+}
+
+.form-group input.is-invalid,
+.form-group select.is-invalid,
+.form-group textarea.is-invalid {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Inline field validation error */
+.field-error {
+    display: block;
+    font-size: 0.8rem;
+    color: #dc2626;
+    margin-top: 0.2rem;
+    font-weight: 500;
+}
+
+/* ------------------------------------------------------------
+   8. API / Page-Level Error Message
+   ------------------------------------------------------------ */
+.error-message {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+/* Success message (complementary) */
+.success-message {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+/* ------------------------------------------------------------
+   9. Auth Pages (login / register)
+   ------------------------------------------------------------ */
+.auth-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 60px);
+    padding: 2rem 1.25rem;
+}
+
+.auth-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-card h1 {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.auth-card .form {
+    gap: 1.25rem;
+}
+
+.auth-card .btn {
+    width: 100%;
+    padding: 0.7rem;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    color: #5a6a8a;
+}
+
+/* ------------------------------------------------------------
+   10. Flat Detail Page
+   ------------------------------------------------------------ */
+.flat-detail {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.flat-detail__image {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    background-color: #e0e4f0;
+}
+
+.flat-detail__image--placeholder {
+    width: 100%;
+    height: 280px;
+    background-color: #e0e4f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8892b0;
+    font-size: 0.95rem;
+}
+
+.flat-detail__body {
+    padding: 1.75rem 2rem;
+}
+
+.flat-detail__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.flat-detail__meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.flat-detail__meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.flat-detail__meta-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #8892b0;
+}
+
+.flat-detail__meta-value {
+    font-size: 1rem;
+    color: #1a1a2e;
+    font-weight: 500;
+}
+
+/* ------------------------------------------------------------
+   11. Interest Form Section
+   ------------------------------------------------------------ */
+.interest-section {
+    background-color: #f0f4ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.interest-section h2 {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+}
+
+/* ------------------------------------------------------------
+   12. Filter Bar (index.html)
+   ------------------------------------------------------------ */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+    padding: 1rem 0;
+}
+
+.filter-bar label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #374151;
+    white-space: nowrap;
+}
+
+.filter-bar select {
+    padding: 0.45rem 0.85rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #1a1a2e;
+    background-color: #ffffff;
+    cursor: pointer;
+    min-width: 180px;
+}
+
+.filter-bar select:focus {
+    outline: none;
+    border-color: #4361ee;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+}
+
+/* No results message */
+.no-results {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #5a6a8a;
+    font-size: 1rem;
+    grid-column: 1 / -1;
+}
+
+/* ------------------------------------------------------------
+   13. Admin Dashboard
+   ------------------------------------------------------------ */
+.admin-section {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.admin-section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #e0e4f0;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+thead th {
+    background-color: #f0f4ff;
+    color: #374151;
+    font-weight: 600;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid #c7d2fe;
+    white-space: nowrap;
+}
+
+tbody td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid #eef0f8;
+    color: #374151;
+    vertical-align: middle;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background-color: #f8f9ff;
+}
+
+/* ------------------------------------------------------------
+   14. Feedback Section
+   ------------------------------------------------------------ */
+.feedback-section {
+    margin-top: 2rem;
+}
+
+.feedback-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e4f0;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.feedback-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.feedback-card__author {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.feedback-card__rating {
+    color: #f59e0b;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.feedback-card__text {
+    font-size: 0.9rem;
+    color: #5a6a8a;
+    margin-bottom: 0;
+}
+
+.average-rating {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f59e0b;
+    margin-bottom: 1rem;
+}
+
+/* ------------------------------------------------------------
+   15. Utility Classes
+   ------------------------------------------------------------ */
+.text-center { text-align: center; }
+.text-right  { text-align: right; }
+.mt-1  { margin-top: 0.5rem; }
+.mt-2  { margin-top: 1rem; }
+.mt-3  { margin-top: 1.5rem; }
+.mb-1  { margin-bottom: 0.5rem; }
+.mb-2  { margin-bottom: 1rem; }
+.mb-3  { margin-bottom: 1.5rem; }
+.hidden { display: none !important; }
+
+/* ------------------------------------------------------------
+   16. Responsive Breakpoints
+   ------------------------------------------------------------ */
+
+/* Tablet — up to 768px */
+@media (max-width: 768px) {
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.25rem; }
+
+    .navbar {
+        padding: 0 1rem;
+        height: 56px;
+    }
+
+    .navbar__links {
+        gap: 1rem;
+    }
+
+    .navbar__links a {
+        font-size: 0.875rem;
+    }
+
+    .flat-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 1.25rem;
+    }
+
+    main {
+        padding: 1.5rem 1rem;
+    }
+
+    .flat-detail__body {
+        padding: 1.25rem 1.25rem;
+    }
+
+    .flat-detail__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .auth-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .admin-section {
+        padding: 1.25rem;
+    }
+
+    thead th,
+    tbody td {
+        padding: 0.6rem 0.75rem;
+    }
+}
+
+/* Mobile — up to 480px */
+@media (max-width: 480px) {
+    h1 { font-size: 1.35rem; }
+
+    .navbar__brand {
+        font-size: 1.05rem;
+    }
+
+    .navbar__links {
+        gap: 0.75rem;
+    }
+
+    .flat-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .flat-card__image,
+    .flat-card__image--placeholder {
+        height: 160px;
+    }
+
+    main {
+        padding: 1rem 0.75rem;
+    }
+
+    .auth-card {
+        padding: 1.5rem 1rem;
+        border-radius: 8px;
+    }
+
+    .flat-detail__meta {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filter-bar select {
+        width: 100%;
+    }
+
+    .interest-section {
+        padding: 1rem;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    table {
+        font-size: 0.82rem;
+    }
+
+    thead th,
+    tbody td {
+        padding: 0.5rem 0.6rem;
+    }
+}

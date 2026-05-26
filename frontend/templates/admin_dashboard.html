@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% if GA_MEASUREMENT_ID %}
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ GA_MEASUREMENT_ID }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ GA_MEASUREMENT_ID }}');
+    </script>
+    <!-- End Google Analytics -->
+    {% endif %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — Flat Finder Chennai</title>
+    <link rel="stylesheet" href="/static/css/theme.css" />
+    <style>
+        /* ── Page Header ──────────────────────────────────────── */
+        .dash-header {
+            margin-bottom: 2rem;
+        }
+
+        .dash-header h1 {
+            font-size: 3rem;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .gold-rule {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+            margin-bottom: 0;
+        }
+
+        /* ── Stats Bar ────────────────────────────────────────── */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--dark-3);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--gold);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem;
+        }
+
+        .stat-card__number {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-card__label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ── Admin Section ────────────────────────────────────── */
+        .admin-section {
+            background: var(--dark-3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .admin-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* ── Image Upload ─────────────────────────────────────── */
+        .upload-area {
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background: var(--dark-4);
+            border: 1px dashed var(--border-strong);
+            border-radius: 6px;
+            color: var(--gold);
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .upload-btn:hover {
+            background: rgba(201, 168, 76, 0.08);
+            border-color: var(--gold);
+        }
+
+        .upload-count {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 0.4rem;
+        }
+
+        .preview-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.75rem;
+        }
+
+        .preview-item {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-item__remove {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 18px;
+            height: 18px;
+            background: rgba(0,0,0,0.75);
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 0.65rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .preview-item__remove:hover { background: #ef4444; }
+
+        /* ── Responsive ───────────────────────────────────────── */
+        @media (max-width: 900px) {
+            .stats-bar { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 480px) {
+            .stats-bar { grid-template-columns: 1fr 1fr; }
+            .admin-section { padding: 1.25rem; }
+        }
+    </style>
+</head>
+<body class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="navbar__brand">Flat Finder Chennai</a>
+        <div class="navbar__links">
+            <!-- Guest links (admin is always logged in, but keep for safety) -->
+            <div class="navbar__guest">
+                <a href="/">Listings</a>
+                <!-- logoutLink kept for admin.js compatibility -->
+                <a href="#" id="logoutLink">Logout</a>
+            </div>
+            <!-- Profile (shown when logged in) -->
+            <div class="navbar__profile" id="navProfile" aria-expanded="false" aria-haspopup="true">
+                <span class="nav-avatar"   id="navAvatar"></span>
+                <span class="nav-username" id="navUsername"></span>
+                <div class="nav-dropdown" id="navDropdown" role="menu">
+                    <div class="nav-dropdown__section-label">Account Details</div>
+                    <div class="nav-dropdown__name"   id="ddName"></div>
+                    <div class="nav-dropdown__detail" id="ddEmail"></div>
+                    <div class="nav-dropdown__detail" id="ddContact"></div>
+                    <div class="nav-dropdown__detail" id="ddMember"></div>
+                    <div class="nav-dropdown__divider"></div>
+                    <a href="/saved" class="nav-dropdown__link" role="menuitem">⭐ My Saved Flats</a>
+                    <div class="nav-dropdown__divider"></div>
+                    <button class="nav-dropdown__logout" id="ddLogoutBtn" role="menuitem">Sign Out</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+
+        <!-- Page Header -->
+        <div class="dash-header">
+            <h1>Admin Dashboard</h1>
+            <div class="gold-rule"></div>
+        </div>
+
+        <!-- Page-level error banner -->
+        <div id="errorContainer"></div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-card__number" id="statTotalListings">—</div>
+                <div class="stat-card__label">Total Listings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__number" id="statPending">—</div>
+                <div class="stat-card__label">Pending Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__number" id="statContacted">—</div>
+                <div class="stat-card__label">Contacted</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__number" id="statStudents">—</div>
+                <div class="stat-card__label">Total Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__number" id="statFlagged">—</div>
+                <div class="stat-card__label">Flagged Reviews</div>
+            </div>
+        </div>
+
+        <!-- ── Section 1: Interest Requests ── -->
+        <section class="admin-section" aria-label="Interest requests">
+            <h2>Interest Requests</h2>
+
+            <!-- Filter by flat dropdown -->
+            <div class="admin-filter-row">
+                <label class="admin-filter-label" for="interestFlatFilter">Filter by Flat</label>
+                <select id="interestFlatFilter" class="admin-filter-select">
+                    <option value="">All Flats</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table aria-label="Interest requests table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Contact</th>
+                            <th scope="col">Flat Name</th>
+                            <th scope="col">Request Date</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="interestTableBody" aria-live="polite"></tbody>
+                </table>
+            </div>
+
+            <p id="noInterestMessage" class="no-results hidden">No interest requests found.</p>
+        </section>
+
+        <!-- ── Section 1b: Flagged Reviews ── -->
+        <section class="admin-section" aria-label="Flagged reviews">
+            <h2>Flagged Reviews</h2>
+
+            <div class="table-wrapper">
+                <table aria-label="Flagged reviews table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Flat Name</th>
+                            <th scope="col">Reviewer</th>
+                            <th scope="col">Rating</th>
+                            <th scope="col">Review Text</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="flaggedTableBody" aria-live="polite"></tbody>
+                </table>
+            </div>
+
+            <p id="noFlaggedMessage" class="no-results hidden">No flagged reviews.</p>
+        </section>
+
+        <!-- ── Section 2: Add New Flat ── -->
+        <section class="admin-section" aria-label="Add new flat">
+            <h2>Add New Flat</h2>
+
+            <form id="addFlatForm" class="form" novalidate aria-label="Add flat form"
+                  enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="flatName">Flat Name <span aria-hidden="true">*</span></label>
+                    <input type="text" id="flatName" name="flat_name"
+                           placeholder="e.g. Sunrise PG" required />
+                    <span class="field-error" id="flatNameError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="flatLocation">Location <span aria-hidden="true">*</span></label>
+                    <input type="text" id="flatLocation" name="location"
+                           placeholder="e.g. Kattankulathur" required />
+                    <span class="field-error" id="flatLocationError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="flatPrice">Price (₹/month) <span aria-hidden="true">*</span></label>
+                    <input type="number" id="flatPrice" name="price"
+                           placeholder="e.g. 7500" min="0" required />
+                    <span class="field-error" id="flatPriceError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="flatTotalRooms">Total Rooms <span aria-hidden="true">*</span></label>
+                    <input type="number" id="flatTotalRooms" name="total_rooms"
+                           placeholder="e.g. 10" min="0" required />
+                    <span class="field-error" id="flatTotalRoomsError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="flatAvailableRooms">Available Rooms <span aria-hidden="true">*</span></label>
+                    <input type="number" id="flatAvailableRooms" name="available_rooms"
+                           placeholder="e.g. 5" min="0" required />
+                    <span class="field-error" id="flatAvailableRoomsError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="flatStatus">Status <span aria-hidden="true">*</span></label>
+                    <select id="flatStatus" name="status" required>
+                        <option value="">— Select status —</option>
+                        <option value="Available">Available</option>
+                        <option value="Fast Filling">Fast Filling</option>
+                        <option value="Occupied">Occupied</option>
+                    </select>
+                    <span class="field-error" id="flatStatusError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="flatFacilities">Facilities</label>
+                    <textarea id="flatFacilities" name="facilities"
+                              placeholder="e.g. WiFi, AC, Laundry, Parking" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="flatDistance">Distance from SRM Gate (km) — optional</label>
+                    <input type="number" id="flatDistance" name="distance_from_srm"
+                           placeholder="e.g. 0.8" min="0" step="0.1" />
+                </div>
+
+                <div class="form-group">
+                    <label for="flatWhatsapp">WhatsApp Number — optional</label>
+                    <input type="text" id="flatWhatsapp" name="whatsapp_number"
+                           placeholder="e.g. 919876543210 — include country code, no + or spaces" />
+                </div>
+
+                <!-- Multi-image upload -->
+                <div class="form-group">
+                    <label>Photos</label>
+                    <div class="upload-area">
+                        <label class="upload-btn" for="imageFileInput">
+                            <span>＋</span> Add Photos
+                        </label>
+                        <input type="file" id="imageFileInput" name="images"
+                               accept="image/jpeg,image/png,image/webp"
+                               multiple style="display:none" />
+                        <p class="upload-count" id="uploadCount">No photos selected</p>
+                        <div class="preview-grid" id="previewGrid"></div>
+                    </div>
+                </div>
+
+                <div id="addFlatError"></div>
+
+                <button type="submit" class="btn btn--primary" style="width:100%">Add Flat</button>
+            </form>
+        </section>
+
+        <!-- ── Section 3: Manage Flats ── -->
+        <section class="admin-section" aria-label="Manage existing flats">
+            <h2>Manage Flats</h2>
+
+            <div class="table-wrapper">
+                <table aria-label="Flats management table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Flat Name</th>
+                            <th scope="col">Location</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Rooms</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="flatsTableBody" aria-live="polite"></tbody>
+                </table>
+            </div>
+
+            <p id="noFlatsMessage" class="no-results hidden">No flats found.</p>
+        </section>
+
+    </main>
+
+    <!-- ── Delete Flat Confirmation Modal ── -->
+    <div class="modal-overlay" id="deleteModal" aria-modal="true" role="dialog" aria-labelledby="deleteModalTitle">
+        <div class="modal-card">
+            <h2 class="modal-title" id="deleteModalTitle">Delete Flat</h2>
+            <p class="modal-body" id="deleteModalBody">Are you sure you want to delete this flat? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn btn--outline" id="deleteModalCancel" type="button">Cancel</button>
+                <button class="modal-btn-delete" id="deleteModalConfirm" type="button">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/navbar.js"></script>
+    <script src="/static/js/upload.js"></script>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

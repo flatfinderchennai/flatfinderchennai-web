@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% if GA_MEASUREMENT_ID %}
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ GA_MEASUREMENT_ID }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ GA_MEASUREMENT_ID }}');
+    </script>
+    <!-- End Google Analytics -->
+    {% endif %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit Feedback — Flat Finder Chennai</title>
+    <link rel="stylesheet" href="/static/css/theme.css" />
+</head>
+<body class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="navbar__brand">Flat Finder Chennai</a>
+        <div class="navbar__links">
+            <!-- Guest links -->
+            <div class="navbar__guest">
+                <a href="/">Listings</a>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            </div>
+            <!-- Profile (shown when logged in) -->
+            <div class="navbar__profile" id="navProfile" aria-expanded="false" aria-haspopup="true">
+                <span class="nav-avatar"   id="navAvatar"></span>
+                <span class="nav-username" id="navUsername"></span>
+                <div class="nav-dropdown" id="navDropdown" role="menu">
+                    <div class="nav-dropdown__section-label">Account Details</div>
+                    <div class="nav-dropdown__name"   id="ddName"></div>
+                    <div class="nav-dropdown__detail" id="ddEmail"></div>
+                    <div class="nav-dropdown__detail" id="ddContact"></div>
+                    <div class="nav-dropdown__detail" id="ddMember"></div>
+                    <div class="nav-dropdown__divider"></div>
+                    <a href="/saved" class="nav-dropdown__link" role="menuitem">⭐ My Saved Flats</a>
+                    <div class="nav-dropdown__divider"></div>
+                    <button class="nav-dropdown__logout" id="ddLogoutBtn" role="menuitem">Sign Out</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="auth-page">
+        <div class="auth-card" id="feedbackCard">
+            <h1>Submit Feedback</h1>
+
+            <!-- Form (hidden after successful submission) -->
+            <form class="form" id="feedbackForm" novalidate>
+
+                <!-- User Name -->
+                <div class="form-group">
+                    <label for="userName">Your Name</label>
+                    <input
+                        type="text"
+                        id="userName"
+                        name="userName"
+                        placeholder="Enter your name"
+                        autocomplete="name"
+                    />
+                    <span class="field-error" id="userNameError" aria-live="polite"></span>
+                </div>
+
+                <!-- Ratings -->
+                <div class="form-group">
+                    <label for="ratings">Rating (1-5)</label>
+                    <input
+                        type="number"
+                        id="ratings"
+                        name="ratings"
+                        placeholder="Rate from 1 to 5"
+                        min="1"
+                        max="5"
+                    />
+                    <span class="field-error" id="ratingsError" aria-live="polite"></span>
+                </div>
+
+                <!-- Feedback Text -->
+                <div class="form-group">
+                    <label for="feedback_text">Your Feedback</label>
+                    <textarea
+                        id="feedback_text"
+                        name="feedback_text"
+                        placeholder="Share your experience with this flat"
+                        rows="5"
+                    ></textarea>
+                    <span class="field-error" id="feedback_textError" aria-live="polite"></span>
+                </div>
+
+                <button type="submit" class="btn btn--primary">Submit Feedback</button>
+            </form>
+
+            <!-- Success message (hidden until submission succeeds) -->
+            <div id="successMessage" class="success-message hidden" role="status">
+                <p>Thank you for your feedback! Your review has been submitted successfully.</p>
+                <p><a href="/">← Back to listings</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Any queries? Reach us at <a href="mailto:flatfinderchennai@gmail.com">flatfinderchennai@gmail.com</a></p>
+    </footer>
+
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/navbar.js"></script>
+    <script>
+        const form = document.getElementById('feedbackForm');
+        const userNameInput = document.getElementById('userName');
+        const ratingsInput = document.getElementById('ratings');
+        const feedbackTextInput = document.getElementById('feedback_text');
+        const userNameError = document.getElementById('userNameError');
+        const ratingsError = document.getElementById('ratingsError');
+        const feedbackTextError = document.getElementById('feedback_textError');
+        const feedbackCard = document.getElementById('feedbackCard');
+        const successMessage = document.getElementById('successMessage');
+
+        let flatId = null;
+
+        /**
+         * On page load: read flat_id from URLSearchParams and call requireLogin()
+         */
+        (async function init() {
+            // Read flat_id from query params
+            const params = new URLSearchParams(window.location.search);
+            flatId = params.get('flat_id');
+
+            if (!flatId) {
+                showError('Missing flat_id parameter. Please navigate from a flat details page.', feedbackCard);
+                form.style.display = 'none';
+                return;
+            }
+
+            // Ensure user is logged in
+            try {
+                await requireLogin();
+            } catch (err) {
+                // requireLogin() redirects to login.html on 401, so this catch is for other errors
+                showError('Unable to verify login status. Please try again.', feedbackCard);
+            }
+        })();
+
+        /**
+         * Clear all inline field errors and remove is-invalid styling.
+         */
+        function clearErrors() {
+            userNameError.textContent = '';
+            ratingsError.textContent = '';
+            feedbackTextError.textContent = '';
+            userNameInput.classList.remove('is-invalid');
+            ratingsInput.classList.remove('is-invalid');
+            feedbackTextInput.classList.remove('is-invalid');
+
+            // Remove any previous API error messages
+            feedbackCard.querySelectorAll('.error-message').forEach(el => el.remove());
+        }
+
+        /**
+         * Display inline field errors returned by validate().
+         * @param {Object.<string, string>} errors
+         */
+        function displayFieldErrors(errors) {
+            if (errors.userName) {
+                userNameError.textContent = errors.userName;
+                userNameInput.classList.add('is-invalid');
+            }
+            if (errors.ratings) {
+                ratingsError.textContent = errors.ratings;
+                ratingsInput.classList.add('is-invalid');
+            }
+            if (errors.feedback_text) {
+                feedbackTextError.textContent = errors.feedback_text;
+                feedbackTextInput.classList.add('is-invalid');
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearErrors();
+
+            const userName = userNameInput.value;
+            const ratings = ratingsInput.value;
+            const feedback_text = feedbackTextInput.value;
+
+            // Client-side validation
+            const { valid, errors } = validate([
+                { name: 'userName', value: userName, rules: { required: true } },
+                { name: 'ratings', value: ratings, rules: { required: true } },
+                { name: 'feedback_text', value: feedback_text, rules: { required: true } },
+            ]);
+
+            if (!valid) {
+                displayFieldErrors(errors);
+                return;
+            }
+
+            // Additional validation: ratings must be a number between 1 and 5
+            const ratingsNum = parseInt(ratings, 10);
+            if (isNaN(ratingsNum) || ratingsNum < 1 || ratingsNum > 5) {
+                ratingsError.textContent = 'Ratings must be a number between 1 and 5';
+                ratingsInput.classList.add('is-invalid');
+                return;
+            }
+
+            // Submit to API
+            try {
+                await apiFetch('/feedback', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        flat_id: parseInt(flatId, 10),
+                        userName: userName.trim(),
+                        ratings: ratingsNum,
+                        feedback_text: feedback_text.trim(),
+                    }),
+                });
+
+                // On success (201): hide form and show success message
+                form.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+            } catch (err) {
+                // On 400 error: show the error message (e.g. "Ratings must be between 1 and 5")
+                // On other error: call showError()
+                if (err.message.includes('Ratings must be between 1 and 5')) {
+                    ratingsError.textContent = err.message;
+                    ratingsInput.classList.add('is-invalid');
+                } else {
+                    showError(err.message, feedbackCard);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% if GA_MEASUREMENT_ID %}
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ GA_MEASUREMENT_ID }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ GA_MEASUREMENT_ID }}');
+    </script>
+    <!-- End Google Analytics -->
+    {% endif %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Saved Flats — Flat Finder Chennai</title>
+    <link rel="stylesheet" href="/static/css/theme.css" />
+    <style>
+        /* ── Flat Card Grid (same as index.html) ──────────────── */
+        .flat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .flat-card {
+            background: var(--dark-3);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--gold);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+        }
+
+        .flat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(201, 168, 76, 0.15);
+        }
+
+        .flat-card__img-wrap {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: var(--dark-4);
+        }
+
+        .flat-card__img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .flat-card:hover .flat-card__img-wrap img {
+            transform: scale(1.05);
+        }
+
+        .flat-card__img-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--dark-4) 0%, #2d2a1e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: rgba(201, 168, 76, 0.3);
+        }
+
+        .flat-card__status-badge {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            padding: 0.25em 0.7em;
+            border-radius: 999px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            backdrop-filter: blur(4px);
+        }
+
+        .flat-card__status-badge.available  { background: rgba(201,168,76,0.85); color: var(--dark); }
+        .flat-card__status-badge.fast-filling { background: rgba(251,146,60,0.85); color: var(--dark); }
+        .flat-card__status-badge.occupied   { background: rgba(239,68,68,0.75);  color: #fff; }
+
+        .flat-card__body {
+            padding: 1.1rem 1.25rem 0.75rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .flat-card__title    { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 0.04em; color: #fff; }
+        .flat-card__location { font-size: 0.82rem; color: rgba(201,168,76,0.7); }
+        .flat-card__price    { font-size: 1.4rem; font-weight: 700; color: var(--gold); margin-top: 0.25rem; }
+        .flat-card__rooms    { font-size: 0.8rem; color: var(--muted); }
+
+        .flat-card__footer {
+            padding: 0.75rem 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .flat-card__footer .btn--outline { width: 100%; font-size: 0.8rem; }
+
+        @media (max-width: 640px) {
+            .flat-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="navbar__brand">Flat Finder Chennai</a>
+        <div class="navbar__links">
+            <div class="navbar__guest">
+                <a href="/">Listings</a>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            </div>
+            <div class="navbar__profile" id="navProfile" aria-expanded="false" aria-haspopup="true">
+                <span class="nav-avatar"   id="navAvatar"></span>
+                <span class="nav-username" id="navUsername"></span>
+                <div class="nav-dropdown" id="navDropdown" role="menu">
+                    <div class="nav-dropdown__section-label">Account Details</div>
+                    <div class="nav-dropdown__name"   id="ddName"></div>
+                    <div class="nav-dropdown__detail" id="ddEmail"></div>
+                    <div class="nav-dropdown__detail" id="ddContact"></div>
+                    <div class="nav-dropdown__detail" id="ddMember"></div>
+                    <div class="nav-dropdown__divider"></div>
+                    <a href="/saved" class="nav-dropdown__link" role="menuitem">⭐ My Saved Flats</a>
+                    <div class="nav-dropdown__divider"></div>
+                    <button class="nav-dropdown__logout" id="ddLogoutBtn" role="menuitem">Sign Out</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+
+        <!-- Page Header -->
+        <div class="saved-header">
+            <h1>My Saved Flats</h1>
+            <p class="saved-count" id="savedCount"></p>
+        </div>
+
+        <!-- Error banner -->
+        <div id="errorContainer"></div>
+
+        <!-- Flat grid (populated by saved.js) -->
+        <div class="flat-grid" id="savedGrid" aria-live="polite" aria-label="Saved flat listings">
+            <!-- Cards injected by saved.js -->
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Any queries? Reach us at <a href="mailto:flatfinderchennai@gmail.com">flatfinderchennai@gmail.com</a></p>
+    </footer>
+
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/navbar.js"></script>
+    <script src="/static/js/saved.js"></script>
+</body>
+</html>

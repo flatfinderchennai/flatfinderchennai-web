@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% if GA_MEASUREMENT_ID %}
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ GA_MEASUREMENT_ID }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ GA_MEASUREMENT_ID }}');
+    </script>
+    <!-- End Google Analytics -->
+    {% endif %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flat Details — Flat Finder Chennai</title>
+    <link rel="stylesheet" href="/static/css/theme.css" />
+    <style>
+        /* ── Hero Carousel ────────────────────────────────────── */
+        .hero-carousel {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            background: var(--dark-4);
+            overflow: hidden;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .carousel-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-slide .placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--dark-4) 0%, #2d2a1e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(201, 168, 76, 0.2);
+        }
+
+        /* Dark gradient overlay at bottom of hero */
+        .hero-carousel::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 55%;
+            background: linear-gradient(to top, rgba(14,14,14,0.9) 0%, transparent 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Flat name overlaid bottom-left */
+        .hero-flat-name {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.75rem;
+            z-index: 2;
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            letter-spacing: 0.06em;
+            color: #fff;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+            line-height: 1;
+        }
+
+        /* Arrow buttons */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            background: rgba(10,10,10,0.55);
+            border: 1px solid var(--border);
+            color: var(--gold);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, border-color 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .carousel-btn:hover {
+            background: rgba(201, 168, 76, 0.2);
+            border-color: var(--gold);
+        }
+
+        .carousel-btn--prev { left: 1rem; }
+        .carousel-btn--next { right: 1rem; }
+
+        /* Dot indicators */
+        .carousel-dots {
+            position: absolute;
+            bottom: 1rem;
+            right: 1.5rem;
+            z-index: 3;
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .carousel-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.35);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .carousel-dot.active {
+            background: var(--gold);
+            transform: scale(1.3);
+        }
+
+        /* ── Detail Card ──────────────────────────────────────── */
+        .detail-card {
+            background: var(--dark-3);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 var(--radius) var(--radius);
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-card__body {
+            padding: 1.75rem 2rem;
+        }
+
+        /* 4-column stat grid */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-item {
+            padding: 1rem 1.25rem;
+            border-right: 1px solid var(--border);
+        }
+
+        .stat-item:last-child { border-right: none; }
+
+        .stat-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-value {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* Facilities chips */
+        .facilities-wrap {
+            margin-bottom: 1.5rem;
+        }
+
+        .facilities-wrap .section-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.6rem;
+        }
+
+        .facility-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .facility-chip {
+            padding: 0.25rem 0.75rem;
+            background: rgba(201, 168, 76, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font-size: 0.8rem;
+            color: var(--gold-light);
+        }
+
+        /* ── Interest Section ─────────────────────────────────── */
+        .interest-section {
+            background: var(--dark-2);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .interest-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ── Feedback Section ─────────────────────────────────── */
+        .feedback-section {
+            background: var(--dark-3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem 2rem;
+        }
+
+        .feedback-section h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .avg-rating-display {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stars {
+            font-size: 1.3rem;
+            letter-spacing: 0.05em;
+        }
+
+        .avg-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .avg-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .feedback-card {
+            background: var(--dark-4);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .feedback-card__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+        }
+
+        .feedback-card__author {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+        }
+
+        .feedback-card__stars {
+            font-size: 0.95rem;
+            color: var(--gold);
+        }
+
+        .feedback-card__text {
+            font-size: 0.875rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* ── Review Form ──────────────────────────────────────── */
+        .review-form-wrapper {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--dark-3);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+            border-radius: var(--radius);
+        }
+
+        .review-form-title {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--cream);
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.08em;
+        }
+
+        .review-form-group {
+            margin-bottom: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .review-form-group label {
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .review-form-group input,
+        .review-form-group textarea {
+            background: var(--dark-4);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--cream);
+            padding: 0.6rem 0.9rem;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+
+        .review-form-group input:focus,
+        .review-form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .star-picker { display: flex; gap: 0.4rem; cursor: pointer; }
+
+        .star-picker .star {
+            font-size: 1.8rem;
+            color: var(--dark-4);
+            transition: color 0.15s;
+            user-select: none;
+        }
+
+        .star-picker .star.active { color: var(--gold); }
+
+        .btn-submit-review {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--gold);
+            color: var(--dark);
+            font-family: var(--font-display);
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-submit-review:hover { background: var(--gold-light); }
+        .btn-submit-review:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .review-error {
+            color: #e07070;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+            padding: 0.5rem 0.8rem;
+            background: rgba(220, 80, 80, 0.1);
+            border-radius: 6px;
+            border-left: 3px solid #e07070;
+        }
+
+        .review-success {
+            color: #70c080;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+            padding: 0.5rem 0.8rem;
+            background: rgba(80, 180, 100, 0.1);
+            border-radius: 6px;
+            border-left: 3px solid #70c080;
+        }
+
+        .login-nudge {
+            margin-top: 1.5rem;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .login-nudge a { color: var(--gold); text-decoration: none; }
+
+        /* ── WhatsApp Section ─────────────────────────────────── */
+        .whatsapp-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .whatsapp-section .section-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.6rem;
+        }
+
+        /* Active WhatsApp button */
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.4rem;
+            background: #25d366;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.15s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ebe5d;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+        /* Disabled / unavailable state */
+        .btn-whatsapp--unavailable {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.4rem;
+            background: transparent;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 8px;
+            border: 1px dashed var(--border);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        @media (max-width: 768px) {
+            .stat-grid { grid-template-columns: repeat(2, 1fr); }
+            .stat-item:nth-child(2) { border-right: none; }
+            .stat-item:nth-child(3) { border-top: 1px solid var(--border); }
+            .stat-item:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+            .hero-carousel { height: 260px; }
+            .hero-flat-name { font-size: 1.7rem; }
+            .detail-card__body { padding: 1.25rem; }
+        }
+
+        @media (max-width: 480px) {
+            .stat-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="navbar__brand">Flat Finder Chennai</a>
+        <div class="navbar__links">
+            <!-- Guest links -->
+            <div class="navbar__guest">
+                <a href="/">Listings</a>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            </div>
+            <!-- Profile (shown when logged in) -->
+            <div class="navbar__profile" id="navProfile" aria-expanded="false" aria-haspopup="true">
+                <span class="nav-avatar"   id="navAvatar"></span>
+                <span class="nav-username" id="navUsername"></span>
+                <div class="nav-dropdown" id="navDropdown" role="menu">
+                    <div class="nav-dropdown__section-label">Account Details</div>
+                    <div class="nav-dropdown__name"   id="ddName"></div>
+                    <div class="nav-dropdown__detail" id="ddEmail"></div>
+                    <div class="nav-dropdown__detail" id="ddContact"></div>
+                    <div class="nav-dropdown__detail" id="ddMember"></div>
+                    <div class="nav-dropdown__divider"></div>
+                    <a href="/saved" class="nav-dropdown__link" role="menuitem">⭐ My Saved Flats</a>
+                    <div class="nav-dropdown__divider"></div>
+                    <button class="nav-dropdown__logout" id="ddLogoutBtn" role="menuitem">Sign Out</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+
+        <!-- API / page-level error banner -->
+        <div id="errorContainer"></div>
+
+        <!-- Flat not found message (hidden by default) -->
+        <div id="notFoundMessage" class="hidden">
+            <p class="error-message">Flat not found. The listing may have been removed.</p>
+            <p style="margin-top:0.75rem"><a href="/">← Back to listings</a></p>
+        </div>
+
+        <!-- Flat Detail Section (hidden until data loads) -->
+        <section id="flatDetailSection" class="hidden" aria-label="Flat details">
+
+            <!-- Hero Carousel -->
+            <div class="hero-carousel" id="heroCarousel">
+                <div class="carousel-track" id="carouselTrack"></div>
+
+                <!-- Flat name overlay -->
+                <span class="hero-flat-name" id="flatName"></span>
+
+                <!-- Arrow buttons (hidden if single image) -->
+                <button class="carousel-btn carousel-btn--prev" id="prevBtn" aria-label="Previous image">&#8592;</button>
+                <button class="carousel-btn carousel-btn--next" id="nextBtn" aria-label="Next image">&#8594;</button>
+
+                <!-- Dot indicators -->
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+
+            <!-- Detail Card -->
+            <div class="detail-card" id="flatDetailCard">
+                <div class="detail-card__body">
+
+                    <!-- Status badge + bookmark button row -->
+                    <div class="detail-badge-row">
+                        <div id="flatStatusBadge"></div>
+                        <button class="detail-bookmark-btn" id="detailBookmarkBtn" type="button"
+                                aria-label="Save flat">
+                            ☆ Save
+                        </button>
+                    </div>
+
+                    <!-- 4-column stat grid -->
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <div class="stat-label">Location</div>
+                            <div class="stat-value" id="flatLocation"></div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Price / Month</div>
+                            <div class="stat-value" id="flatPrice" style="color:var(--gold)"></div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Total Rooms</div>
+                            <div class="stat-value" id="flatTotalRooms"></div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Available</div>
+                            <div class="stat-value" id="flatAvailableRooms"></div>
+                        </div>
+                    </div>
+
+                    <!-- Facilities chips -->
+                    <div class="facilities-wrap">
+                        <div class="section-label">Facilities</div>
+                        <div class="facility-chips" id="flatFacilities"></div>
+                    </div>
+
+                    <!-- WhatsApp Contact Section -->
+                    <!-- Always rendered. JS populates with active link or disabled fallback. -->
+                    <div class="whatsapp-section" id="whatsappSection">
+                        <div class="section-label">WhatsApp Contact</div>
+                        <div id="whatsappBtnWrap">
+                            <!-- Populated by details.js renderFlatDetail() -->
+                        </div>
+                    </div>
+
+                    <!-- Interest Section -->
+                    <div class="interest-section" id="interestSection">
+                        <h2>Interested in this flat?</h2>
+
+                        <p id="occupiedMessage" class="error-message hidden">
+                            This flat is currently occupied and not available for new interest requests.
+                        </p>
+
+                        <button id="interestedBtn" class="btn btn--primary" type="button"
+                                aria-label="Express interest in this flat">
+                            I'm Interested
+                        </button>
+
+                        <form id="interestForm" class="form hidden" novalidate
+                              aria-label="Interest submission form" style="margin-top:1rem">
+                            <div class="form-group">
+                                <label for="interestName">Your Name</label>
+                                <input type="text" id="interestName" name="name"
+                                       placeholder="Enter your full name" autocomplete="name" />
+                                <span class="field-error" id="interestNameError" role="alert"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="interestContact">Contact Number</label>
+                                <input type="tel" id="interestContact" name="contact"
+                                       placeholder="10-digit mobile number" autocomplete="tel" maxlength="10" />
+                                <span class="field-error" id="interestContactError" role="alert"></span>
+                            </div>
+                            <div id="interestFormError"></div>
+                            <button type="submit" class="btn btn--primary">Submit Interest</button>
+                        </form>
+
+                        <div id="interestConfirmation" class="success-message hidden" role="status">
+                            Your interest has been recorded! Our team will contact you shortly.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback Section (hidden until data loads) -->
+        <section id="feedbackSection" class="feedback-section hidden" aria-label="Feedback and ratings">
+            <h2>Feedback &amp; Ratings</h2>
+
+            <div class="avg-rating-display" id="avgRatingDisplay" style="display:none">
+                <span class="stars" id="starsDisplay"></span>
+                <span class="avg-number" id="avgNumber"></span>
+                <span class="avg-label" id="avgLabel"></span>
+            </div>
+
+            <p class="average-rating" id="averageRating"></p>
+
+            <div id="feedbackList" aria-live="polite"></div>
+
+            <!-- Leave a Review Form — only shown when logged in -->
+            <div id="reviewFormWrapper" class="review-form-wrapper" style="display:none;">
+                <h3 class="review-form-title">LEAVE A REVIEW</h3>
+                <div id="reviewError" class="review-error" style="display:none;"></div>
+                <div id="reviewSuccess" class="review-success" style="display:none;">
+                    ✅ Review submitted successfully!
+                </div>
+
+                <div class="review-form-group">
+                    <label for="reviewName">YOUR NAME</label>
+                    <input type="text" id="reviewName" placeholder="e.g. Rahul Kumar" autocomplete="name" />
+                </div>
+
+                <div class="review-form-group">
+                    <label>RATING</label>
+                    <div class="star-picker" id="starPicker">
+                        <span class="star" data-val="1">★</span>
+                        <span class="star" data-val="2">★</span>
+                        <span class="star" data-val="3">★</span>
+                        <span class="star" data-val="4">★</span>
+                        <span class="star" data-val="5">★</span>
+                    </div>
+                    <input type="hidden" id="selectedRating" value="0" />
+                </div>
+
+                <div class="review-form-group">
+                    <label for="reviewText">YOUR REVIEW</label>
+                    <textarea id="reviewText" rows="3" placeholder="Share your experience..."></textarea>
+                </div>
+
+                <button id="submitReviewBtn" class="btn-submit-review">SUBMIT REVIEW</button>
+            </div>
+
+            <!-- Not logged in nudge -->
+            <div id="loginNudge" class="login-nudge" style="display:none;">
+                <a href="/login">Login</a> to leave a review.
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Any queries? Reach us at <a href="mailto:flatfinderchennai@gmail.com">flatfinderchennai@gmail.com</a></p>
+    </footer>
+
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/navbar.js"></script>
+    <script src="/static/js/details.js"></script>
+</body>
+</html>
