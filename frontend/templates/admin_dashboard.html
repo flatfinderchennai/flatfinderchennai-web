@@ -41,7 +41,7 @@
         /* ── Stats Bar ────────────────────────────────────────── */
         .stats-bar {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 1rem;
             margin-bottom: 2rem;
         }
@@ -241,6 +241,10 @@
             <div class="stat-card">
                 <div class="stat-card__number" id="statTotalUsers">—</div>
                 <div class="stat-card__label">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__number" id="statSiteFeedback">—</div>
+                <div class="stat-card__label">Site Feedback</div>
             </div>
         </div>
 
@@ -447,6 +451,27 @@
             </div>
 
             <p id="noUsersMessage" class="no-results hidden">No registered users found.</p>
+        </section>
+
+        <!-- ── Section 5: Website Feedback ── -->
+        <section class="admin-section" aria-label="Website feedback">
+            <h2>Website Feedback</h2>
+
+            <div class="table-wrapper">
+                <table aria-label="Website feedback table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Rating</th>
+                            <th scope="col">Feedback</th>
+                            <th scope="col">Page</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="siteFeedbackTableBody" aria-live="polite"></tbody>
+                </table>
+            </div>
+
+            <p id="noSiteFeedbackMessage" class="no-results hidden">No website feedback yet.</p>
         </section>
 
     </main>

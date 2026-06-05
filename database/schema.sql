@@ -281,3 +281,14 @@ SET @lr_sql = IF(
 PREPARE lr_stmt FROM @lr_sql;
 EXECUTE lr_stmt;
 DEALLOCATE PREPARE lr_stmt;
+
+-- ---------------------------------------------------------------------------
+-- SiteFeedback  (website experience ratings — no FK dependencies)
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS SiteFeedback (
+    id            INT          AUTO_INCREMENT PRIMARY KEY,
+    rating        TINYINT      NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    feedback_text TEXT,
+    page          VARCHAR(50),
+    created_at    TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
+);

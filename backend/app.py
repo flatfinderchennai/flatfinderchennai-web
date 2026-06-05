@@ -40,6 +40,11 @@ try:
 except ImportError:
     complaint_bp = None
 
+try:
+    from backend.services.site_feedback_service import site_feedback_bp
+except ImportError:
+    site_feedback_bp = None
+
 
 def create_app() -> Flask:
     """Flask application factory."""
@@ -96,6 +101,8 @@ def create_app() -> Flask:
         app.register_blueprint(feedback_bp)
     if complaint_bp is not None:
         app.register_blueprint(complaint_bp)
+    if site_feedback_bp is not None:
+        app.register_blueprint(site_feedback_bp)
 
     # Global 503 handler for database / pool unavailability
     @app.errorhandler(ServiceUnavailableError)

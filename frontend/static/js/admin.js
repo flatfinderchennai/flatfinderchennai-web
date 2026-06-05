@@ -860,6 +860,9 @@ async function init() {
     // Load registered users
     await loadUsers();
 
+    // Load site feedback
+    await loadSiteFeedback();
+
     // Users filter + sort
     if (userCategoryFilter) {
         userCategoryFilter.addEventListener('change', filterAndRenderUsers);
@@ -895,6 +898,51 @@ async function init() {
 
     addFlatForm.addEventListener('submit', handleAddFlat);
     logoutLink.addEventListener('click', handleLogout);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Site Feedback                                                       */
+/* ------------------------------------------------------------------ */
+
+async function loadSiteFeedback() {
+    try {
+        const rows = await window.apiFetch('/site-feedback');
+        renderSiteFeedbackTable(rows);
+        const el = document.getElementById('statSiteFeedback');
+        if (el) el.textContent = rows ? rows.length : 0;
+    } catch (err) {
+        const el = document.getElementById('statSiteFeedback');
+        if (el) el.textContent = 0;
+    }
+}
+
+function renderSiteFeedbackTable(rows) {
+    const tbody    = document.getElementById('siteFeedbackTableBody');
+    const noMsg    = document.getElementById('noSiteFeedbackMessage');
+    if (!tbody) return;
+
+    tbody.innerHTML = '';
+
+    if (!rows || rows.length === 0) {
+        if (noMsg) noMsg.classList.remove('hidden');
+        return;
+    }
+
+    if (noMsg) noMsg.classList.add('hidden');
+
+    rows.forEach(row => {
+        const filledStars = '★'.repeat(row.rating);
+        const emptyStars  = '☆'.repeat(5 - row.rating);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td style="color:var(--gold);font-size:1rem;letter-spacing:0.05em;">${filledStars}<span style="opacity:0.3;">${emptyStars}</span></td>
+            <td style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"
+                title="${escapeHtml(row.feedback_text || '')}">${escapeHtml(row.feedback_text || '—')}</td>
+            <td>${escapeHtml(row.page || '—')}</td>
+            <td>${formatDate(row.created_at)}</td>
+        `;
+        tbody.appendChild(tr);
+    });
 }
 
 // Run on DOM ready

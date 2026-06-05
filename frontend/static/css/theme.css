@@ -1788,3 +1788,194 @@ tr.row-removing {
         flex-direction: column;
     }
 }
+
+/* ============================================================
+   Site Feedback Popup
+   ============================================================ */
+
+/* Overlay — full screen, semi-transparent */
+.sf-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    /* start hidden */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.sf-overlay--visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Popup card */
+.sf-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 2rem 1.75rem 1.5rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    /* enter animation */
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.sf-overlay--visible .sf-card {
+    transform: scale(1);
+}
+
+/* Close button */
+.sf-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.85rem;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0.2rem 0.3rem;
+    transition: color 0.2s;
+}
+
+.sf-close:hover { color: var(--cream); }
+
+/* Heading */
+.sf-heading {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: #fff;
+    margin-bottom: 0.3rem;
+    text-align: center;
+}
+
+/* Subtext */
+.sf-subtext {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.04em;
+}
+
+/* Star row */
+.sf-stars {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.sf-star {
+    font-size: 2rem;
+    color: var(--dark-4);
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s, transform 0.1s;
+    line-height: 1;
+}
+
+.sf-star:hover,
+.sf-star--active {
+    color: var(--gold);
+}
+
+.sf-star:hover {
+    transform: scale(1.15);
+}
+
+/* Star validation error */
+.sf-star-error {
+    text-align: center;
+    font-size: 0.78rem;
+    color: #f87171;
+    margin-bottom: 0.75rem;
+}
+
+/* Textarea */
+.sf-textarea {
+    width: 100%;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.65rem 0.9rem;
+    background: var(--dark-4);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+    min-height: 80px;
+}
+
+.sf-textarea::placeholder { color: var(--muted); }
+.sf-textarea:focus { border-color: var(--gold); }
+
+/* Submit button */
+.sf-submit {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-bottom: 0.65rem;
+}
+
+.sf-submit:hover:not(:disabled) {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+}
+
+.sf-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Skip button */
+.sf-skip {
+    display: block;
+    width: 100%;
+    padding: 0.4rem;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    text-align: center;
+}
+
+.sf-skip:hover { color: var(--cream); }
+
+/* Mobile */
+@media (max-width: 480px) {
+    .sf-card {
+        margin: 0 1rem;
+        padding: 1.5rem 1.25rem 1.25rem;
+    }
+
+    .sf-heading { font-size: 1.25rem; }
+    .sf-star    { font-size: 1.75rem; }
+}
