@@ -15,6 +15,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Flat Details — Flat Finder Chennai</title>
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />
     <link rel="stylesheet" href="/static/css/theme.css" />
     <style>
         /* ── Hero Carousel ────────────────────────────────────── */
@@ -226,182 +227,6 @@
             margin-bottom: 1rem;
         }
 
-        /* ── Feedback Section ─────────────────────────────────── */
-        .feedback-section {
-            background: var(--dark-3);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.75rem 2rem;
-        }
-
-        .feedback-section h2 {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .avg-rating-display {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .stars {
-            font-size: 1.3rem;
-            letter-spacing: 0.05em;
-        }
-
-        .avg-number {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--gold);
-        }
-
-        .avg-label {
-            font-size: 0.8rem;
-            color: var(--muted);
-        }
-
-        .feedback-card {
-            background: var(--dark-4);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1rem 1.25rem;
-            margin-bottom: 0.85rem;
-        }
-
-        .feedback-card__header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 0.4rem;
-        }
-
-        .feedback-card__author {
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: #fff;
-        }
-
-        .feedback-card__stars {
-            font-size: 0.95rem;
-            color: var(--gold);
-        }
-
-        .feedback-card__text {
-            font-size: 0.875rem;
-            color: var(--muted);
-            line-height: 1.6;
-        }
-
-        /* ── Review Form ──────────────────────────────────────── */
-        .review-form-wrapper {
-            margin-top: 2rem;
-            padding: 1.5rem;
-            background: var(--dark-3);
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--gold);
-            border-radius: var(--radius);
-        }
-
-        .review-form-title {
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            color: var(--cream);
-            margin-bottom: 1.2rem;
-            letter-spacing: 0.08em;
-        }
-
-        .review-form-group {
-            margin-bottom: 1.1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-        }
-
-        .review-form-group label {
-            font-size: 0.72rem;
-            letter-spacing: 0.12em;
-            color: var(--gold);
-            font-weight: 500;
-        }
-
-        .review-form-group input,
-        .review-form-group textarea {
-            background: var(--dark-4);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            color: var(--cream);
-            padding: 0.6rem 0.9rem;
-            font-family: var(--font-body);
-            font-size: 0.9rem;
-            resize: vertical;
-            transition: border-color 0.2s;
-        }
-
-        .review-form-group input:focus,
-        .review-form-group textarea:focus {
-            outline: none;
-            border-color: var(--gold);
-        }
-
-        .star-picker { display: flex; gap: 0.4rem; cursor: pointer; }
-
-        .star-picker .star {
-            font-size: 1.8rem;
-            color: var(--dark-4);
-            transition: color 0.15s;
-            user-select: none;
-        }
-
-        .star-picker .star.active { color: var(--gold); }
-
-        .btn-submit-review {
-            width: 100%;
-            padding: 0.75rem;
-            background: var(--gold);
-            color: var(--dark);
-            font-family: var(--font-display);
-            font-size: 1rem;
-            letter-spacing: 0.1em;
-            border: none;
-            border-radius: var(--radius);
-            cursor: pointer;
-            transition: background 0.2s;
-            margin-top: 0.5rem;
-        }
-
-        .btn-submit-review:hover { background: var(--gold-light); }
-        .btn-submit-review:disabled { opacity: 0.5; cursor: not-allowed; }
-
-        .review-error {
-            color: #e07070;
-            font-size: 0.85rem;
-            margin-bottom: 0.8rem;
-            padding: 0.5rem 0.8rem;
-            background: rgba(220, 80, 80, 0.1);
-            border-radius: 6px;
-            border-left: 3px solid #e07070;
-        }
-
-        .review-success {
-            color: #70c080;
-            font-size: 0.85rem;
-            margin-bottom: 0.8rem;
-            padding: 0.5rem 0.8rem;
-            background: rgba(80, 180, 100, 0.1);
-            border-radius: 6px;
-            border-left: 3px solid #70c080;
-        }
-
-        .login-nudge {
-            margin-top: 1.5rem;
-            color: var(--muted);
-            font-size: 0.88rem;
-        }
-
-        .login-nudge a { color: var(--gold); text-decoration: none; }
-
         /* ── WhatsApp Section ─────────────────────────────────── */
         .whatsapp-section {
             margin-bottom: 1.5rem;
@@ -473,7 +298,9 @@
 
     <!-- Navbar -->
     <nav class="navbar">
-        <a href="/" class="navbar__brand">Flat Finder Chennai</a>
+        <a href="/" class="navbar__brand">
+            <img src="/static/images/logo.png" alt="Flat Finder Chennai" class="navbar-logo" />
+        </a>
         <div class="navbar__links">
             <!-- Guest links -->
             <div class="navbar__guest">
@@ -615,59 +442,6 @@
                     </div>
 
                 </div>
-            </div>
-        </section>
-
-        <!-- Feedback Section (hidden until data loads) -->
-        <section id="feedbackSection" class="feedback-section hidden" aria-label="Feedback and ratings">
-            <h2>Feedback &amp; Ratings</h2>
-
-            <div class="avg-rating-display" id="avgRatingDisplay" style="display:none">
-                <span class="stars" id="starsDisplay"></span>
-                <span class="avg-number" id="avgNumber"></span>
-                <span class="avg-label" id="avgLabel"></span>
-            </div>
-
-            <p class="average-rating" id="averageRating"></p>
-
-            <div id="feedbackList" aria-live="polite"></div>
-
-            <!-- Leave a Review Form — only shown when logged in -->
-            <div id="reviewFormWrapper" class="review-form-wrapper" style="display:none;">
-                <h3 class="review-form-title">LEAVE A REVIEW</h3>
-                <div id="reviewError" class="review-error" style="display:none;"></div>
-                <div id="reviewSuccess" class="review-success" style="display:none;">
-                    ✅ Review submitted successfully!
-                </div>
-
-                <div class="review-form-group">
-                    <label for="reviewName">YOUR NAME</label>
-                    <input type="text" id="reviewName" placeholder="e.g. Rahul Kumar" autocomplete="name" />
-                </div>
-
-                <div class="review-form-group">
-                    <label>RATING</label>
-                    <div class="star-picker" id="starPicker">
-                        <span class="star" data-val="1">★</span>
-                        <span class="star" data-val="2">★</span>
-                        <span class="star" data-val="3">★</span>
-                        <span class="star" data-val="4">★</span>
-                        <span class="star" data-val="5">★</span>
-                    </div>
-                    <input type="hidden" id="selectedRating" value="0" />
-                </div>
-
-                <div class="review-form-group">
-                    <label for="reviewText">YOUR REVIEW</label>
-                    <textarea id="reviewText" rows="3" placeholder="Share your experience..."></textarea>
-                </div>
-
-                <button id="submitReviewBtn" class="btn-submit-review">SUBMIT REVIEW</button>
-            </div>
-
-            <!-- Not logged in nudge -->
-            <div id="loginNudge" class="login-nudge" style="display:none;">
-                <a href="/login">Login</a> to leave a review.
             </div>
         </section>
 

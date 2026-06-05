@@ -410,17 +410,6 @@ main {
     width: 100%;
 }
 
-/* ── Responsive ───────────────────────────────────────────── */
-@media (max-width: 768px) {
-    .navbar { padding: 0 1rem; }
-    main { padding: 1.5rem 1rem; }
-}
-
-@media (max-width: 480px) {
-    .navbar__links { gap: 1rem; }
-    .navbar__links a { font-size: 0.8rem; }
-}
-
 /* ============================================================
    Filter Panel — Listings Page
    ============================================================ */
@@ -704,13 +693,6 @@ main {
     font-weight: 800;
     margin-left: 0.4rem;
     vertical-align: middle;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .filter-panel__grid {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* ============================================================
@@ -1304,4 +1286,505 @@ tr.row-removing {
 
 .site-footer a {
     color: var(--gold);
+}
+
+/* ============================================================
+   Mobile Responsive — Flat Finder Chennai
+   Breakpoints: 768px (tablet/mobile), 480px (small mobile)
+   ============================================================ */
+
+/* ── Tablet & mobile (max-width: 768px) ─────────────────────── */
+@media (max-width: 768px) {
+    html,
+    body {
+        overflow-x: hidden;
+        max-width: 100%;
+    }
+
+    main {
+        padding: 1.25rem 1rem;
+    }
+
+    /* Navbar */
+    .navbar {
+        padding: 0 0.85rem;
+        height: 52px;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+    }
+
+    .navbar__brand {
+        font-size: 1.05rem;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        flex-shrink: 1;
+        min-width: 0;
+        line-height: 1;
+    }
+
+    .navbar__links {
+        gap: 0.65rem;
+        flex-shrink: 0;
+    }
+
+    .navbar__guest {
+        gap: 0.65rem;
+    }
+
+    .navbar__links a,
+    .navbar__guest a {
+        font-size: 0.72rem;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        padding-bottom: 0;
+        white-space: nowrap;
+    }
+
+    .nav-username {
+        display: none;
+    }
+
+    .navbar__profile {
+        gap: 0;
+    }
+
+    .nav-avatar {
+        min-width: 34px;
+        min-height: 34px;
+    }
+
+    /* Listings page */
+    .listings-header h1 {
+        font-size: 1.85rem !important;
+        line-height: 1.05;
+    }
+
+    .listings-header__top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .btn-filter-toggle {
+        width: 100%;
+        justify-content: center;
+        min-height: 44px;
+    }
+
+    .filter-panel {
+        padding: 1rem;
+    }
+
+    .filter-panel__grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem;
+    }
+
+    .gender-pill {
+        min-height: 44px;
+        padding: 0.45rem 1rem;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .facility-check {
+        min-height: 44px;
+        align-items: center;
+    }
+
+    /* Flat cards — listings & saved */
+    .flat-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.1rem;
+        padding: 0.75rem 0;
+    }
+
+    .flat-card__img-wrap {
+        height: 200px !important;
+    }
+
+    .flat-card__body {
+        padding: 0.9rem 1rem 0.65rem !important;
+    }
+
+    .flat-card__footer {
+        padding: 0.65rem 1rem !important;
+    }
+
+    .flat-card__title {
+        font-size: 1.15rem !important;
+    }
+
+    .flat-card__price {
+        font-size: 1.2rem !important;
+    }
+
+    .flat-card__footer .btn--outline,
+    .btn-whatsapp-card {
+        min-height: 44px;
+    }
+
+    /* Saved page */
+    .saved-header h1 {
+        font-size: 2rem !important;
+    }
+
+    /* Flat detail page */
+    .hero-carousel {
+        height: 280px !important;
+    }
+
+    .hero-flat-name {
+        font-size: 1.6rem !important;
+        left: 1rem;
+        bottom: 1rem;
+    }
+
+    .detail-card__body {
+        padding: 1.25rem 1rem !important;
+    }
+
+    .stat-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .stat-item:nth-child(2) {
+        border-right: none !important;
+    }
+
+    .stat-item:nth-child(3),
+    .stat-item:nth-child(4) {
+        border-top: 1px solid var(--border) !important;
+    }
+
+    .stat-item:nth-child(4) {
+        border-right: none !important;
+    }
+
+    .detail-badge-row {
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .detail-bookmark-btn {
+        min-height: 44px;
+        flex-shrink: 0;
+    }
+
+    .facility-chips {
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }
+
+    .btn-whatsapp {
+        width: 100% !important;
+        display: flex !important;
+        min-height: 44px;
+    }
+
+    .interest-section {
+        padding: 1.15rem;
+    }
+
+    .interest-section .btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .feedback-section {
+        padding: 1.25rem 1rem !important;
+    }
+
+    .review-form-wrapper {
+        padding: 1.15rem;
+    }
+
+    /* Auth-style pages (feedback, complaint) */
+    .auth-page {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 52px);
+        padding: 1.25rem 1rem;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 420px;
+        background: var(--dark-3);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--gold);
+        border-radius: var(--radius);
+        padding: 1.75rem 1.25rem;
+    }
+
+    .auth-card h1 {
+        font-size: 1.75rem;
+        text-align: center;
+        margin-bottom: 1.25rem;
+    }
+
+    .auth-card .btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* Admin dashboard */
+    .dash-header h1 {
+        font-size: 2rem !important;
+    }
+
+    .stats-bar {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.75rem;
+    }
+
+    .stat-card {
+        padding: 1rem;
+    }
+
+    .stat-card__number {
+        font-size: 2rem !important;
+    }
+
+    .admin-section {
+        padding: 1.25rem 1rem !important;
+    }
+
+    .admin-section h2 {
+        font-size: 1.4rem !important;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 -0.25rem;
+        padding: 0 0.25rem;
+    }
+
+    .admin-filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-filter-select {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    #addFlatForm .form-group input,
+    #addFlatForm .form-group select,
+    #addFlatForm .form-group textarea {
+        width: 100%;
+    }
+
+    .upload-btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 44px;
+    }
+
+    /* Touch targets & buttons */
+    .btn {
+        min-height: 44px;
+    }
+
+    .site-footer {
+        padding: 1.15rem 1rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* ── Small mobile (max-width: 480px) ────────────────────────── */
+@media (max-width: 480px) {
+    main {
+        padding: 1rem 0.75rem;
+    }
+
+    .navbar {
+        padding: 0 0.65rem;
+        height: 50px;
+    }
+
+    .navbar__brand {
+        font-size: 0.92rem;
+        letter-spacing: 0.04em;
+    }
+
+    .navbar__links {
+        gap: 0.45rem;
+    }
+
+    .navbar__guest {
+        gap: 0.45rem;
+    }
+
+    .navbar__links a,
+    .navbar__guest a {
+        font-size: 0.68rem;
+        letter-spacing: 0.02em;
+    }
+
+    .listings-header h1 {
+        font-size: 1.55rem !important;
+    }
+
+    .flat-card__img-wrap {
+        height: 200px !important;
+    }
+
+    .flat-card__body {
+        padding: 0.8rem 0.85rem 0.6rem !important;
+    }
+
+    .flat-card__footer {
+        padding: 0.6rem 0.85rem !important;
+    }
+
+    .hero-carousel {
+        height: 280px !important;
+    }
+
+    .hero-flat-name {
+        font-size: 1.35rem !important;
+    }
+
+    .stat-item {
+        padding: 0.85rem 0.9rem !important;
+    }
+
+    .stat-value {
+        font-size: 0.95rem !important;
+        word-break: break-word;
+    }
+
+    .saved-header h1 {
+        font-size: 1.75rem !important;
+    }
+
+    .auth-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .auth-card h1 {
+        font-size: 1.55rem;
+    }
+
+    .dash-header h1 {
+        font-size: 1.65rem !important;
+    }
+
+    .stats-bar {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .stat-card__number {
+        font-size: 1.75rem !important;
+    }
+
+    .admin-section h2 {
+        font-size: 1.25rem !important;
+    }
+
+    .filter-panel__title {
+        font-size: 0.95rem;
+    }
+
+    .carousel-btn {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* ============================================================
+   Logo — Navbar & Auth Pages
+   ============================================================ */
+
+.navbar-logo {
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
+.auth-logo {
+    width: 120px;
+    height: auto;
+    display: block;
+    margin: 0 auto 1rem;
+}
+
+@media (max-width: 768px) {
+    .navbar-logo {
+        height: 32px;
+    }
+}
+
+/* ============================================================
+   User Category — Badges & Register Toggle
+   ============================================================ */
+
+/* Student badge — gold, matches design system */
+.badge--student {
+    background: var(--gold);
+    color: var(--dark);
+    display: inline-block;
+    padding: 0.2em 0.7em;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Professional badge — teal accent (approved exception to CSS variable rule) */
+.badge--professional {
+    background: #2a9d8f;
+    color: #ffffff;
+    display: inline-block;
+    padding: 0.2em 0.7em;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Register page — category toggle (theme.css version for other reuse) */
+.category-toggle {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.category-btn {
+    flex: 1;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.category-btn.active {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.category-btn:hover:not(.active) {
+    background: rgba(201, 168, 76, 0.12);
+}
+
+@media (max-width: 480px) {
+    .category-toggle {
+        flex-direction: column;
+    }
 }

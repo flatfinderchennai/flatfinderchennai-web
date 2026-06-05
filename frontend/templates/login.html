@@ -20,6 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />
 
     <style>
         /* ── Reset & Base ─────────────────────────────────────────── */
@@ -324,14 +325,49 @@
         }
 
         /* ── Responsive ───────────────────────────────────────────── */
-        @media (max-width: 520px) {
-            .auth-card {
-                margin: 0 1rem;
-                padding: 2rem 1.25rem 1.5rem;
+        @media (max-width: 768px) {
+            .panels {
+                display: none;
             }
 
-            /* On small screens collapse panels to just a blurred bg */
-            .panel__label { display: none; }
+            html,
+            body {
+                background: #0a0a0a;
+            }
+
+            .page-wrapper {
+                padding: 58px 1rem 1rem;
+            }
+
+            .auth-card {
+                width: calc(100% - 2rem);
+                margin: 1rem auto;
+                padding: 2rem 1.5rem;
+            }
+
+            .auth-card h1 {
+                font-size: 1.9rem;
+            }
+
+            .form-group input {
+                width: 100%;
+                font-size: 16px;
+            }
+
+            .btn--primary {
+                width: 100%;
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 1.5rem 1rem;
+            }
+
+            .auth-card h1 {
+                font-size: 1.6rem;
+            }
         }
     </style>
 </head>
@@ -376,7 +412,10 @@
 
     <!-- ── Navbar ── -->
     <nav class="navbar">
-        <a href="/" class="navbar__brand">Flat Finder Chennai</a>
+        <a href="/" class="navbar__brand">
+            <img src="/static/images/logo.png" alt="Flat Finder Chennai"
+                 style="height:40px;width:auto;display:block;" />
+        </a>
         <div class="navbar__links">
             <a href="/">Listings</a>
             <a href="/login" class="active">Login</a>
@@ -387,6 +426,8 @@
     <!-- ── Login Card ── -->
     <div class="page-wrapper">
         <div class="auth-card" id="loginCard">
+            <img src="/static/images/logo.png" alt="Flat Finder Chennai"
+                 style="width:120px;height:auto;display:block;margin:0 auto 1rem;" />
             <h1>Sign In</h1>
             <p class="subtitle">Welcome back</p>
 

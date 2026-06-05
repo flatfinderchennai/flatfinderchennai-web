@@ -15,6 +15,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin Dashboard — Flat Finder Chennai</title>
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />
     <link rel="stylesheet" href="/static/css/theme.css" />
     <style>
         /* ── Page Header ──────────────────────────────────────── */
@@ -40,7 +41,7 @@
         /* ── Stats Bar ────────────────────────────────────────── */
         .stats-bar {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(6, 1fr);
             gap: 1rem;
             margin-bottom: 2rem;
         }
@@ -174,7 +175,9 @@
 
     <!-- Navbar -->
     <nav class="navbar">
-        <a href="/" class="navbar__brand">Flat Finder Chennai</a>
+        <a href="/" class="navbar__brand">
+            <img src="/static/images/logo.png" alt="Flat Finder Chennai" class="navbar-logo" />
+        </a>
         <div class="navbar__links">
             <!-- Guest links (admin is always logged in, but keep for safety) -->
             <div class="navbar__guest">
@@ -234,6 +237,10 @@
             <div class="stat-card">
                 <div class="stat-card__number" id="statFlagged">—</div>
                 <div class="stat-card__label">Flagged Reviews</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__number" id="statTotalUsers">—</div>
+                <div class="stat-card__label">Total Users</div>
             </div>
         </div>
 
@@ -404,6 +411,42 @@
             </div>
 
             <p id="noFlatsMessage" class="no-results hidden">No flats found.</p>
+        </section>
+
+        <!-- ── Section 4: Registered Users ── -->
+        <section class="admin-section" aria-label="Registered users">
+            <h2>Registered Users</h2>
+
+            <div class="admin-filter-row">
+                <label class="admin-filter-label" for="userCategoryFilter">Filter by Category</label>
+                <select id="userCategoryFilter" class="admin-filter-select">
+                    <option value="">All</option>
+                    <option value="student">Students</option>
+                    <option value="professional">Professionals</option>
+                </select>
+                <button class="btn btn--outline" id="sortCategoryBtn" type="button"
+                        style="font-size:0.78rem;padding:0.4rem 0.85rem;">
+                    Sort: Students First
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table aria-label="Registered users table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Username</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Contact</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Joined</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody" aria-live="polite"></tbody>
+                </table>
+            </div>
+
+            <p id="noUsersMessage" class="no-results hidden">No registered users found.</p>
         </section>
 
     </main>

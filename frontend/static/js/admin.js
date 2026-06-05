@@ -38,10 +38,19 @@ const deleteModalBody     = document.getElementById('deleteModalBody');
 const deleteModalCancel   = document.getElementById('deleteModalCancel');
 const deleteModalConfirm  = document.getElementById('deleteModalConfirm');
 
+// Users table
+const usersTableBody      = document.getElementById('usersTableBody');
+const noUsersMessage      = document.getElementById('noUsersMessage');
+const userCategoryFilter  = document.getElementById('userCategoryFilter');
+const sortCategoryBtn     = document.getElementById('sortCategoryBtn');
+
 // Module-level state for delete modal
 let _pendingDeleteId   = null;
 let _pendingDeleteName = '';
+let _pendingDeleteType = 'flat'; // 'flat' or 'user'
 let _allInterestRequests = [];
+let _allUsers = [];
+let _userSortOrder = 'student'; // 'student' = students first, 'professional' = professionals first
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                             */
@@ -594,6 +603,7 @@ async function handleDeleteFlat(event) {
 
     _pendingDeleteId   = id;
     _pendingDeleteName = name;
+    _pendingDeleteType = 'flat';
 
     deleteModalBody.textContent =
         `Are you sure you want to delete "${name}"? This action cannot be undone.`;
@@ -604,13 +614,38 @@ function closeDeleteModal() {
     deleteModal.classList.remove('is-open');
     _pendingDeleteId   = null;
     _pendingDeleteName = '';
+    _pendingDeleteType = 'flat';
 }
 
 async function confirmDelete() {
     if (!_pendingDeleteId) return;
-    const id = _pendingDeleteId;
+    const id   = _pendingDeleteId;
+    const type = _pendingDeleteType;
     closeDeleteModal();
 
+    if (type === 'user') {
+        try {
+            await window.apiFetch(`/users/${id}`, { method: 'DELETE' });
+            const row = usersTableBody.querySelector(`tr[data-id="${id}"]`);
+            if (row) {
+                row.classList.add('row-removing');
+                row.addEventListener('transitionend', () => {
+                    row.remove();
+                    const remaining = usersTableBody.querySelectorAll('tr').length;
+                    const el = document.getElementById('statTotalUsers');
+                    if (el) el.textContent = remaining;
+                    if (remaining === 0 && noUsersMessage) noUsersMessage.classList.remove('hidden');
+                }, { once: true });
+            }
+            // Remove from in-memory list too
+            _allUsers = _allUsers.filter(u => String(u.id) !== String(id));
+        } catch (err) {
+            window.showError(err.message || 'Failed to delete user.', errorContainer);
+        }
+        return;
+    }
+
+    // Default: flat deletion
     try {
         await window.apiFetch(`/flats/${id}`, { method: 'DELETE' });
 
@@ -669,6 +704,104 @@ function escapeHtml(str) {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Registered Users                                                    */
+/* ------------------------------------------------------------------ */
+
+async function loadUsers() {
+    try {
+        const users = await window.apiFetch('/users');
+        _allUsers = users || [];
+        renderUsersTable(_allUsers);
+        const el = document.getElementById('statTotalUsers');
+        if (el) el.textContent = _allUsers.length;
+    } catch (err) {
+        // Non-critical — silently ignore if not admin
+        const el = document.getElementById('statTotalUsers');
+        if (el) el.textContent = 0;
+    }
+}
+
+function buildCategoryBadge(category) {
+    if (category === 'professional') {
+        return `<span class="badge badge--professional">Professional</span>`;
+    }
+    return `<span class="badge badge--student">Student</span>`;
+}
+
+function renderUsersTable(users) {
+    if (!usersTableBody) return;
+    usersTableBody.innerHTML = '';
+
+    if (!users || users.length === 0) {
+        if (noUsersMessage) noUsersMessage.classList.remove('hidden');
+        return;
+    }
+
+    if (noUsersMessage) noUsersMessage.classList.add('hidden');
+
+    users.forEach(user => {
+        const tr = document.createElement('tr');
+        tr.dataset.id = user.id;
+        tr.dataset.category = (user.user_category || 'student').toLowerCase();
+        tr.innerHTML = `
+            <td>${escapeHtml(user.username)}</td>
+            <td>${escapeHtml(user.email)}</td>
+            <td>${escapeHtml(user.contactNo || '—')}</td>
+            <td>${buildCategoryBadge(user.user_category || 'student')}</td>
+            <td>${formatDate(user.created_at)}</td>
+            <td>
+                <button class="btn btn--danger btn-delete-user"
+                        data-id="${user.id}"
+                        data-name="${escapeHtml(user.username)}"
+                        aria-label="Delete user ${escapeHtml(user.username)}">
+                    Delete
+                </button>
+            </td>
+        `;
+        usersTableBody.appendChild(tr);
+    });
+
+    usersTableBody.querySelectorAll('.btn-delete-user').forEach(btn => {
+        btn.addEventListener('click', handleDeleteUser);
+    });
+}
+
+function handleDeleteUser(event) {
+    const btn  = event.currentTarget;
+    const id   = btn.dataset.id;
+    const name = btn.dataset.name || 'this user';
+
+    _pendingDeleteId   = id;
+    _pendingDeleteName = name;
+    _pendingDeleteType = 'user';
+
+    deleteModalBody.textContent =
+        `Are you sure you want to delete user "${name}"? This action cannot be undone.`;
+    deleteModal.classList.add('is-open');
+}
+
+function filterAndRenderUsers() {
+    if (!userCategoryFilter) return;
+    const selectedCategory = userCategoryFilter.value.toLowerCase();
+
+    let filtered = _allUsers.slice();
+
+    // Filter
+    if (selectedCategory) {
+        filtered = filtered.filter(u => (u.user_category || 'student') === selectedCategory);
+    }
+
+    // Sort
+    filtered.sort((a, b) => {
+        const aIs = (a.user_category || 'student') === _userSortOrder ? -1 : 1;
+        const bIs = (b.user_category || 'student') === _userSortOrder ? -1 : 1;
+        return aIs - bIs;
+    });
+
+    renderUsersTable(filtered);
+}
+
+/* ------------------------------------------------------------------ */
 /*  Initialisation                                                      */
 /* ------------------------------------------------------------------ */
 
@@ -723,6 +856,23 @@ async function init() {
 
     // Load flagged reviews
     await loadFlaggedReviews();
+
+    // Load registered users
+    await loadUsers();
+
+    // Users filter + sort
+    if (userCategoryFilter) {
+        userCategoryFilter.addEventListener('change', filterAndRenderUsers);
+    }
+    if (sortCategoryBtn) {
+        sortCategoryBtn.addEventListener('click', () => {
+            _userSortOrder = _userSortOrder === 'student' ? 'professional' : 'student';
+            sortCategoryBtn.textContent = _userSortOrder === 'student'
+                ? 'Sort: Students First'
+                : 'Sort: Professionals First';
+            filterAndRenderUsers();
+        });
+    }
 
     // Interest flat filter
     if (interestFlatFilter) {

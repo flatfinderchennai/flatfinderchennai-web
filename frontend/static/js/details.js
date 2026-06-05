@@ -9,7 +9,6 @@
 const errorContainer       = document.getElementById('errorContainer');
 const notFoundMessage      = document.getElementById('notFoundMessage');
 const flatDetailSection    = document.getElementById('flatDetailSection');
-const feedbackSection      = document.getElementById('feedbackSection');
 
 const carouselTrack        = document.getElementById('carouselTrack');
 const carouselDots         = document.getElementById('carouselDots');
@@ -34,13 +33,6 @@ const interestNameInput    = document.getElementById('interestName');
 const interestContactInput = document.getElementById('interestContact');
 const interestNameError    = document.getElementById('interestNameError');
 const interestContactError = document.getElementById('interestContactError');
-
-const avgRatingDisplay     = document.getElementById('avgRatingDisplay');
-const starsDisplay         = document.getElementById('starsDisplay');
-const avgNumber            = document.getElementById('avgNumber');
-const avgLabel             = document.getElementById('avgLabel');
-const averageRatingEl      = document.getElementById('averageRating');
-const feedbackList         = document.getElementById('feedbackList');
 
 // ── Wishlist helpers ──────────────────────────────────────────────────────────
 
@@ -98,18 +90,6 @@ function isValidUrl(url) {
         const p = new URL(url);
         return p.protocol === 'http:' || p.protocol === 'https:';
     } catch { return false; }
-}
-
-function computeAverage(values) {
-    if (!values.length) return '0.0';
-    return (values.reduce((a, v) => a + v, 0) / values.length).toFixed(1);
-}
-
-function buildStars(avg) {
-    const full  = Math.floor(avg);
-    const half  = avg - full >= 0.5 ? 1 : 0;
-    const empty = 5 - full - half;
-    return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
 }
 
 // ── Carousel ──────────────────────────────────────────────────────────────────
@@ -276,69 +256,6 @@ function renderFlatDetail(flat) {
     flatDetailSection.classList.remove('hidden');
 }
 
-function renderFeedback(feedbackItems) {
-    feedbackSection.classList.remove('hidden');
-
-    if (!feedbackItems.length) {
-        averageRatingEl.textContent = 'No ratings yet.';
-        feedbackList.innerHTML = '<p class="no-results">No feedback has been submitted for this flat yet.</p>';
-        return;
-    }
-
-    const ratings = feedbackItems.map(f => Number(f.ratings));
-    const avg = computeAverage(ratings);
-
-    // Show star display
-    avgRatingDisplay.style.display = 'flex';
-    starsDisplay.textContent = buildStars(parseFloat(avg));
-    avgNumber.textContent    = avg;
-    avgLabel.textContent     = `/ 5 (${feedbackItems.length} review${feedbackItems.length !== 1 ? 's' : ''})`;
-    averageRatingEl.style.display = 'none';
-
-    feedbackItems.forEach(item => {
-        const card = document.createElement('article');
-        card.className = 'feedback-card';
-        const stars = '★'.repeat(Math.round(item.ratings)) + '☆'.repeat(5 - Math.round(item.ratings));
-        const alreadyFlagged = !!item.is_flagged;
-        card.innerHTML = `
-            <div class="feedback-card__header">
-                <span class="feedback-card__author">${escapeHtml(item.userName)}</span>
-                <div style="display:flex;align-items:center;gap:0.6rem;">
-                    <span class="feedback-card__stars">${stars}</span>
-                    <button
-                        class="flag-btn${alreadyFlagged ? ' flagged' : ''}"
-                        data-id="${item.id}"
-                        type="button"
-                        ${alreadyFlagged ? 'disabled' : ''}
-                        aria-label="Flag review"
-                    >${alreadyFlagged ? '🚩 Flagged' : '🚩 Flag'}</button>
-                </div>
-            </div>
-            <p class="feedback-card__text">${escapeHtml(item.feedback_text)}</p>
-        `;
-
-        // Wire flag button
-        const flagBtn = card.querySelector('.flag-btn');
-        if (flagBtn && !alreadyFlagged) {
-            flagBtn.addEventListener('click', async () => {
-                try {
-                    const res = await fetch(`/feedback/${item.id}/flag`, { method: 'PUT' });
-                    if (res.ok) {
-                        flagBtn.textContent = '🚩 Flagged';
-                        flagBtn.disabled = true;
-                        flagBtn.classList.add('flagged');
-                        showToast('Review flagged for admin review');
-                    }
-                } catch (_) {
-                    showToast('Failed to flag review');
-                }
-            });
-        }
-
-        feedbackList.appendChild(card);
-    });
-}
-
 // ── Interest state helpers ────────────────────────────────────────────────────
 
 /**
@@ -406,135 +323,6 @@ async function handleInterestSubmit(e, flatId) {
     }
 }
 
-// ── Feedback loader (standalone, called after submit to refresh list) ─────────
-
-async function loadFeedback(flatId) {
-    try {
-        const feedbackItems = await window.apiFetch(`/feedback/${flatId}`);
-        // Clear and re-render the list + average
-        feedbackList.innerHTML = '';
-        avgRatingDisplay.style.display = 'none';
-        averageRatingEl.style.display  = '';
-        renderFeedback(feedbackItems);
-    } catch (_) {
-        // silently ignore refresh errors
-    }
-}
-
-// ── Star picker interaction ───────────────────────────────────────────────────
-
-function initStarPicker() {
-    const stars = document.querySelectorAll('#starPicker .star');
-    const input = document.getElementById('selectedRating');
-    if (!stars.length || !input) return;
-
-    stars.forEach(star => {
-        star.addEventListener('mouseover', () => {
-            const val = +star.dataset.val;
-            stars.forEach(s => s.classList.toggle('active', +s.dataset.val <= val));
-        });
-        star.addEventListener('mouseout', () => {
-            const val = +input.value;
-            stars.forEach(s => s.classList.toggle('active', +s.dataset.val <= val));
-        });
-        star.addEventListener('click', () => {
-            input.value = star.dataset.val;
-            stars.forEach(s => s.classList.toggle('active', +s.dataset.val <= +star.dataset.val));
-        });
-    });
-}
-
-// ── Show/hide form based on login state ──────────────────────────────────────
-
-function initReviewForm(flatId) {
-    fetch('/auth/me', { credentials: 'include' })
-        .then(r => {
-            if (r.ok) return r.json();
-            throw new Error('not logged in');
-        })
-        .then(user => {
-            // Pre-fill name if the session carries a username
-            const nameInput = document.getElementById('reviewName');
-            if (nameInput && (user.username || user.full_name)) {
-                nameInput.value = user.username || user.full_name;
-            }
-            const wrapper = document.getElementById('reviewFormWrapper');
-            if (wrapper) wrapper.style.display = 'block';
-            initStarPicker();
-            initSubmitReview(flatId);
-        })
-        .catch(() => {
-            const nudge = document.getElementById('loginNudge');
-            if (nudge) nudge.style.display = 'block';
-        });
-}
-
-// ── Submit handler ────────────────────────────────────────────────────────────
-
-function showReviewError(msg) {
-    const box = document.getElementById('reviewError');
-    if (box) { box.textContent = msg; box.style.display = 'block'; }
-    const btn = document.getElementById('submitReviewBtn');
-    if (btn) { btn.disabled = false; btn.textContent = 'SUBMIT REVIEW'; }
-}
-
-function initSubmitReview(flatId) {
-    const btn = document.getElementById('submitReviewBtn');
-    if (!btn) return;
-
-    btn.addEventListener('click', async () => {
-        const userName     = (document.getElementById('reviewName').value || '').trim();
-        const ratings      = +document.getElementById('selectedRating').value;
-        const feedbackText = (document.getElementById('reviewText').value || '').trim();
-        const errBox       = document.getElementById('reviewError');
-        const successBox   = document.getElementById('reviewSuccess');
-
-        if (errBox)     errBox.style.display     = 'none';
-        if (successBox) successBox.style.display = 'none';
-
-        if (!userName)     return showReviewError('Please enter your name.');
-        if (!ratings)      return showReviewError('Please select a star rating.');
-        if (!feedbackText) return showReviewError('Please write your review.');
-
-        btn.disabled    = true;
-        btn.textContent = 'SUBMITTING...';
-
-        try {
-            const res = await fetch('/feedback', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                credentials: 'include',
-                body: JSON.stringify({
-                    flat_id:       Number(flatId),
-                    userName:      userName,
-                    ratings:       ratings,
-                    feedback_text: feedbackText,
-                }),
-            });
-
-            if (res.status === 401) return showReviewError('You must be logged in to leave a review.');
-            if (!res.ok) {
-                const data = await res.json().catch(() => ({}));
-                return showReviewError(data.error || 'Submission failed.');
-            }
-
-            // Success — show message, clear form, refresh feedback list
-            if (successBox) successBox.style.display = 'block';
-            document.getElementById('reviewName').value    = '';
-            document.getElementById('reviewText').value    = '';
-            document.getElementById('selectedRating').value = '0';
-            document.querySelectorAll('#starPicker .star').forEach(s => s.classList.remove('active'));
-            await loadFeedback(flatId);
-
-        } catch (e) {
-            showReviewError('Network error. Please try again.');
-        } finally {
-            btn.disabled    = false;
-            btn.textContent = 'SUBMIT REVIEW';
-        }
-    });
-}
-
 // ── Init ──────────────────────────────────────────────────────────────────────
 
 async function init() {
@@ -544,16 +332,11 @@ async function init() {
     if (!flatId) { notFoundMessage.classList.remove('hidden'); return; }
 
     try {
-        const [flat, feedbackItems] = await Promise.all([
-            window.apiFetch(`/flats/${flatId}`),
-            window.apiFetch(`/feedback/${flatId}`).catch(() => []),
-        ]);
+        const flat = await window.apiFetch(`/flats/${flatId}`);
 
         renderFlatDetail(flat);
-        renderFeedback(feedbackItems);
 
         // Check whether the current user has already expressed interest.
-        // This call is made after rendering so the button exists in the DOM.
         // If the user is not logged in the endpoint returns 401 — we catch
         // that silently and leave the button in its default state.
         const interestCheck = await window.apiFetch(`/interest/check?flat_id=${flatId}`)
@@ -566,9 +349,6 @@ async function init() {
         }
 
         interestForm.addEventListener('submit', (e) => handleInterestSubmit(e, Number(flatId)));
-
-        // Initialise review form (shows form if logged in, nudge if not)
-        initReviewForm(Number(flatId));
 
     } catch (err) {
         if (err.message && (err.message.includes('404') || err.message.toLowerCase().includes('not found'))) {

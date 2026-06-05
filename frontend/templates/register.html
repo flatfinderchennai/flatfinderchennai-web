@@ -20,6 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />
 
     <style>
         /* ── Reset & Base ─────────────────────────────────────────── */
@@ -240,6 +241,42 @@
             margin-bottom: 0.5rem;
         }
 
+        /* ── Category Toggle ──────────────────────────────────────── */
+        .category-toggle {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .category-btn {
+            flex: 1;
+            min-height: 44px;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid #c9a84c;
+            border-radius: 6px;
+            color: rgba(240, 233, 214, 0.8);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .category-btn.active {
+            background: #c9a84c;
+            color: #0a0a0a;
+        }
+
+        .category-btn:hover:not(.active) {
+            background: rgba(201, 168, 76, 0.12);
+        }
+
+        @media (max-width: 480px) {
+            .category-toggle {
+                flex-direction: column;
+            }
+        }
+
         /* ── Submit Button ────────────────────────────────────────── */
         .btn--primary {
             width: 100%;
@@ -273,9 +310,49 @@
         .auth-footer a:hover { text-decoration: underline; }
 
         /* ── Responsive ───────────────────────────────────────────── */
-        @media (max-width: 520px) {
-            .auth-card { padding: 2rem 1.25rem 1.5rem; }
-            .panel__label { display: none; }
+        @media (max-width: 768px) {
+            .panels {
+                display: none;
+            }
+
+            html,
+            body {
+                background: #0a0a0a;
+            }
+
+            .page-wrapper {
+                padding: 80px 1rem 1rem;
+            }
+
+            .auth-card {
+                width: calc(100% - 2rem);
+                margin: 1rem auto;
+                padding: 2rem 1.5rem;
+            }
+
+            .auth-card h1 {
+                font-size: 1.9rem;
+            }
+
+            .form-group input {
+                width: 100%;
+                font-size: 16px;
+            }
+
+            .btn--primary {
+                width: 100%;
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 1.5rem 1rem;
+            }
+
+            .auth-card h1 {
+                font-size: 1.6rem;
+            }
         }
     </style>
 </head>
@@ -315,7 +392,10 @@
 
     <!-- ── Navbar ── -->
     <nav class="navbar">
-        <a href="/" class="navbar__brand">Flat Finder Chennai</a>
+        <a href="/" class="navbar__brand">
+            <img src="/static/images/logo.png" alt="Flat Finder Chennai"
+                 style="height:40px;width:auto;display:block;" />
+        </a>
         <div class="navbar__links">
             <a href="/">Listings</a>
             <a href="/login">Login</a>
@@ -326,6 +406,8 @@
     <!-- ── Register Card ── -->
     <div class="page-wrapper">
         <div class="auth-card" id="registerCard">
+            <img src="/static/images/logo.png" alt="Flat Finder Chennai"
+                 style="width:120px;height:auto;display:block;margin:0 auto 1rem;" />
             <h1>Join Us</h1>
             <p class="subtitle">Create your account</p>
 
@@ -355,6 +437,22 @@
                     <span class="field-error" id="contactNoError" aria-live="polite"></span>
                 </div>
 
+                <!-- I Am A — category toggle -->
+                <div class="form-group">
+                    <label>I Am A</label>
+                    <div class="category-toggle" role="group" aria-label="Select your category">
+                        <button type="button" class="category-btn active" data-value="student"
+                                id="btnStudent" aria-pressed="true">
+                                Student
+                        </button>
+                        <button type="button" class="category-btn" data-value="professional"
+                                id="btnProfessional" aria-pressed="false">
+                                Professional
+                        </button>
+                    </div>
+                    <input type="hidden" id="userCategory" name="userCategory" value="student" />
+                </div>
+
                 <!-- Password -->
                 <div class="form-group">
                     <label for="password">Password</label>
@@ -379,11 +477,25 @@
         const emailInput     = document.getElementById('email');
         const contactNoInput = document.getElementById('contactNo');
         const passwordInput  = document.getElementById('password');
+        const userCategoryInput = document.getElementById('userCategory');
         const usernameError  = document.getElementById('usernameError');
         const emailError     = document.getElementById('emailError');
         const contactNoError = document.getElementById('contactNoError');
         const passwordError  = document.getElementById('passwordError');
         const registerCard   = document.getElementById('registerCard');
+
+        // ── Category toggle wiring ────────────────────────────────
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.category-btn').forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
+                btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
+                userCategoryInput.value = btn.dataset.value;
+            });
+        });
 
         function clearErrors() {
             usernameError.textContent  = '';
@@ -408,10 +520,11 @@
             e.preventDefault();
             clearErrors();
 
-            const username  = usernameInput.value;
-            const email     = emailInput.value;
-            const contactNo = contactNoInput.value;
-            const password  = passwordInput.value;
+            const username     = usernameInput.value;
+            const email        = emailInput.value;
+            const contactNo    = contactNoInput.value;
+            const password     = passwordInput.value;
+            const userCategory = userCategoryInput.value || 'student';
 
             const { valid, errors } = validate([
                 { name: 'username',  value: username,  rules: { required: true } },
@@ -425,7 +538,7 @@
             try {
                 await apiFetch('/auth/register', {
                     method: 'POST',
-                    body: JSON.stringify({ username, email, contactNo, password }),
+                    body: JSON.stringify({ username, email, contactNo, password, user_category: userCategory }),
                 });
                 window.location.href = '/login';
             } catch (err) {
